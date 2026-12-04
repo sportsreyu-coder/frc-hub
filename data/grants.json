@@ -256,18 +256,17 @@
     "id": "bloomingdales",
     "name": "Bloomingdales",
     "link": "https://www.bloomingdales.com/c/b-the-change/corporate-grants/",
-    "status": "open",
+    "status": "closed",
     "openDate": "",
     "closeDate": "",
     "employeeConnection": "no",
     "geoRestricted": "no",
     "require501c3": "unsure",
-    "notes": "",
+    "notes": "No application form is currently available on Bloomingdale's corporate grants page; the program appears closed.",
     "tags": [
-      "currently-open",
       "no-geo-restrictions"
     ],
-    "lastVerified": "",
+    "lastVerified": "2026-11-24",
     "schoolProgram": "unsure"
   },
   {
@@ -293,18 +292,20 @@
     "id": "bnsf-railway-foundation",
     "name": "BNSF Railway Foundation",
     "link": "https://bbgm-apply.yourcausegrants.com/apply/programs/adf4da9a-44e6-4e8a-9c6b-a7ebe07594c4",
-    "status": "unsure",
+    "status": "open",
     "openDate": "",
     "closeDate": "",
-    "employeeConnection": "no",
+    "employeeConnection": "yes",
     "geoRestricted": "yes",
     "require501c3": "required",
-    "notes": "General community grant (STEM education is a listed focus area) for 501(c)(3)s in the ~28 states BNSF operates in (Midwest, Southwest, Northwest). Contact the foundation first for asks over $10,000.",
+    "notes": "Open, but requires a specific connection to BNSF (e.g. an employee, or volunteering with the company). General community grant (STEM education is a listed focus area) for 501(c)(3)s in the ~28 states BNSF operates in. Contact the foundation first for asks over $10,000.",
     "tags": [
       "501c3-required",
+      "corporate-employee",
+      "currently-open",
       "geo-restricted"
     ],
-    "lastVerified": "",
+    "lastVerified": "2026-11-24",
     "schoolProgram": "unsure"
   },
   {
@@ -744,17 +745,17 @@
     "link": "https://frctees.com/",
     "status": "open",
     "openDate": "",
-    "closeDate": "TBD",
+    "closeDate": "",
     "employeeConnection": "no",
     "geoRestricted": "yes",
     "require501c3": "not-required",
-    "notes": "Close date listed by the grantor as \"TBD\". Cash Credit is Restricted to Hoodies, Jerseys, and Jackets. All items are priced far lower than other services out there. More info about us at our website, and on https://www.chiefdelphi.com/t/frctees-2025-2026-updates-and-info/505172 contact: beckett@frctees.com",
+    "notes": "Rolling applications. Cash credit is restricted to hoodies, jerseys, and jackets. All items are priced far lower than other services out there.",
     "tags": [
       "currently-open",
       "geo-restricted",
       "no-501c3-required"
     ],
-    "lastVerified": "",
+    "lastVerified": "2026-11-24",
     "schoolProgram": "unsure"
   },
   {
@@ -842,7 +843,7 @@
     "employeeConnection": "yes",
     "geoRestricted": "no",
     "require501c3": "not-required",
-    "notes": "Available annually for sponsorship to teams with affiliated GM employees, can be a parent mentor etc. It's an internal thing so I unfortunately don't have a link to share but for anyone who works at GM and wants to know how to get sponsorship for their FRC team go to the GM FIRST Alliance Yammer page. The sponsorship covers one regional registration fee (unclear how District events are covered), and if you qualify for world's you notify them ASAP and if funds are available they'll cover the registration fee for world's.",
+    "notes": "Internal program for teams with an affiliated GM employee (a parent mentor counts). GM employees can find it on the GM FIRST Alliance Yammer page. Covers one regional registration fee; if you qualify for Worlds, notify them ASAP and they may cover that fee if funds are available.",
     "tags": [
       "corporate-employee",
       "no-501c3-required",
@@ -983,17 +984,17 @@
     "name": "Intuitive grant",
     "link": "https://www.intuitive-foundation.org/first-robotics/",
     "status": "closed",
-    "openDate": "June 2026",
-    "closeDate": "August 14, 2026",
+    "openDate": "",
+    "closeDate": "",
     "employeeConnection": "no",
     "geoRestricted": "no",
     "require501c3": "not-required",
-    "notes": "Intuitive Foundation FIRST team grants (FRC/FLL/FTC) for non-rookie teams that have competed in an official event and are registered for the current season; funds paid toward registration via FIRST Finance. Portal opens June, closed Aug 14, 2026 for 2027 season; notifications October, payment November. Worldwide (US, Canada, Mexico, UK, Australia, Israel, Turkiye). No 501(c)(3) needed for US teams; no employee tie required. Schools not mentioned.",
+    "notes": "Intuitive Foundation FIRST team grants (FRC/FLL/FTC) for non-rookie teams that have competed in an official event and are registered for the current season; funds paid toward registration via FIRST Finance. Currently closed. Portal opens the first Friday of June and closes the second Friday of August; notifications October, payment November. Worldwide (US, Canada, Mexico, UK, Australia, Israel, Turkiye). No 501(c)(3) needed for US teams; no employee tie required.",
     "tags": [
       "no-501c3-required",
       "no-geo-restrictions"
     ],
-    "lastVerified": "2026-11-14",
+    "lastVerified": "2026-11-24",
     "schoolProgram": "unsure"
   },
   {
@@ -1505,18 +1506,17 @@
     "id": "online-metals",
     "name": "Online Metals",
     "link": "https://www.onlinemetals.com/en/sponsorships",
-    "status": "open",
+    "status": "closed",
     "openDate": "",
     "closeDate": "",
     "employeeConnection": "no",
     "geoRestricted": "yes",
     "require501c3": "unsure",
-    "notes": "2026-27 sponsorship applications are open. High school and college robotics teams competing in official competitions in the US and Canada (a schools page says US high school only; confirm). No published deadline.",
+    "notes": "Sponsorships for high school and college robotics teams competing in official competitions in the US and Canada. Currently closed.",
     "tags": [
-      "currently-open",
       "geo-restricted"
     ],
-    "lastVerified": "2026-11-14",
+    "lastVerified": "2026-11-24",
     "schoolProgram": "yes"
   },
   {
@@ -1923,7 +1923,7 @@
     "id": "state-farm",
     "name": "State Farm",
     "link": "https://www.statefarm.com/about-us/corporate-responsibility/community-grants",
-    "status": "unsure",
+    "status": "open",
     "openDate": "",
     "closeDate": "",
     "employeeConnection": "unsure",
@@ -1932,10 +1932,11 @@
     "notes": "Grants are made by invitation only each year. Unsolicited requests can be sent through a questionnaire, but State Farm says it replies only if interested, and no deadline is stated. U.S. only; eligible groups include schools and 501(c)(3) nonprofits, with K-12 STEM funding mostly near major State Farm offices.",
     "tags": [
       "corporate-employee",
+      "currently-open",
       "geo-restricted",
       "school-or-501c3"
     ],
-    "lastVerified": "2026-11-16",
+    "lastVerified": "2026-11-24",
     "schoolProgram": "yes"
   },
   {
@@ -1959,18 +1960,19 @@
     "id": "swyft",
     "name": "Swyft",
     "link": "https://docs.google.com/forms/d/e/1FAIpQLSedhF8yWVuGr7cs_WAJX5iRHuY3cKmCZF7WiCj9PEFC-vMA-g/viewform",
-    "status": "closed",
+    "status": "open",
     "openDate": "",
-    "closeDate": "January 17, 2026",
+    "closeDate": "January 17, 2027",
     "employeeConnection": "no",
     "geoRestricted": "no",
     "require501c3": "not-required",
-    "notes": "Team SWYFT Ambassador Program (store credit through monthly challenges, not cash). The form still shows the 2025-26 season, with FRC applications due Jan 17, 2026. No 2026-27 dates were posted as of Nov 16, 2026.",
+    "notes": "Team SWYFT Ambassador Program (store credit through monthly challenges, not cash). Applications open now; FRC applications close January 17.",
     "tags": [
+      "currently-open",
       "no-501c3-required",
       "no-geo-restrictions"
     ],
-    "lastVerified": "2026-11-16",
+    "lastVerified": "2026-11-24",
     "schoolProgram": "unsure"
   },
   {
@@ -2256,7 +2258,7 @@
     "employeeConnection": "unsure",
     "geoRestricted": "yes",
     "require501c3": "required",
-    "notes": "Within 50 miles from their locations",
+    "notes": "For 501(c)(3)s within 50 miles of a Westinghouse location. The link goes to Westinghouse's charitable giving program page, not a grant application portal.",
     "tags": [
       "501c3-required",
       "currently-open",

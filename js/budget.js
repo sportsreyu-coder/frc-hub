@@ -241,7 +241,7 @@
           var linked = savedGrants.filter(function (r) { return r.budget_entry_id === e.id; })[0];
           if (!confirm(linked ? "Delete this entry? " + grantName(linked) + " will go back to a potential grant." : "Delete this entry?")) return;
           Team.deleteBudgetEntry(e.id).then(function () {
-            if (linked) return Team.updatePipelineEntry(linked.grant_id, { stage: "submitted" });
+            if (linked) return Team.updatePipelineEntry(linked.grant_id, { stage: "submitted", decided_at: null });
           }).then(load);
         });
         actions.push(delBtn);
@@ -294,13 +294,21 @@
       if (!date.value || isNaN(value) || value <= 0) return;
       submitBtn.disabled = true;
       Team.addBudgetEntry({ date: date.value, type: "income", category: "grant", amount: value, note: grantName(row) }).then(function (entry) {
-        return Team.updatePipelineEntry(row.grant_id, { stage: "awarded", budget_entry_id: entry.id }).catch(function (err) {
+        return Team.updatePipelineEntry(row.grant_id, { stage: "awarded", budget_entry_id: entry.id, decided_at: new Date().toISOString() }).catch(function (err) {
           alert("The amount was logged in Transactions, but this grant couldn't be marked approved: " + err.message + "\nDon't add it again.");
         });
       }).then(load).catch(function (err) {
         submitBtn.disabled = false;
         alert("Couldn't add it to the budget: " + err.message);
       });
+    });
+
+    var deniedBtn = el("button", { type: "button", class: "ms-expand-toggle" }, ["Denied"]);
+    deniedBtn.addEventListener("click", function () {
+      deniedBtn.disabled = true;
+      Team.updatePipelineEntry(row.grant_id, { stage: "declined", decided_at: new Date().toISOString() })
+        .catch(function (err) { alert("Couldn't mark it denied: " + err.message); })
+        .then(load);
     });
 
     return el("div", { class: "thread-row potential-grant-row" }, [
@@ -310,10 +318,66 @@
       ]),
       el("div", { class: "potential-grant-actions" }, [
         el("label", { class: "grant-complete-check", for: id }, [chk, "Approved"]),
+        deniedBtn,
         removeBtn,
       ]),
       form,
     ]);
+  }
+
+  function deniedGrantRow(row) {
+    var undoBtn = el("button", { type: "button", class: "ms-expand-toggle" }, ["Undo"]);
+    undoBtn.addEventListener("click", function () {
+      undoBtn.disabled = true;
+      Team.updatePipelineEntry(row.grant_id, { stage: "submitted", decided_at: null })
+        .catch(function (err) { alert("Couldn't undo it: " + err.message); })
+        .then(load);
+    });
+    return el("div", { class: "thread-row" }, [
+      el("div", { class: "thread-row-main" }, [
+        grantTitle(row),
+        el("span", { class: "thread-meta" }, ["Denied" + (row.decided_at ? " · " + row.decided_at.slice(0, 10) : "")]),
+      ]),
+      el("div", { class: "potential-grant-actions" }, [
+        el("span", { class: "potential-grant-denied" }, ["Denied"]),
+        undoBtn,
+      ]),
+    ]);
+  }
+
+  function isDenied(row) {
+    return !row.budget_entry_id && row.stage === "declined";
+  }
+
+  // Year an approved/denied decision belongs to. Rows from before decided_at
+  // existed fall back to the logged transaction's date, then updated_at.
+  function decisionYear(row) {
+    if (row.decided_at) return new Date(row.decided_at).getFullYear();
+    if (row.budget_entry_id) {
+      var entry = entries.filter(function (e) { return e.id === row.budget_entry_id; })[0];
+      if (entry && entry.entry_date) return Number(entry.entry_date.slice(0, 4));
+    }
+    return row.updated_at ? new Date(row.updated_at).getFullYear() : null;
+  }
+
+  // Approved and denied grants reset to potential every calendar year,
+  // since most are re-applied for each season. The logged transaction stays
+  // in Transactions; only the grant's link to it is cleared. Returns true
+  // when anything was reset, so the caller can reload.
+  function resetStaleDecisions() {
+    var thisYear = new Date().getFullYear();
+    var stale = savedGrants.filter(function (r) {
+      if (!r.on_budget || !(r.budget_entry_id || isDenied(r))) return false;
+      var y = decisionYear(r);
+      return y != null && y < thisYear;
+    });
+    if (!stale.length) return Promise.resolve(false);
+    return Promise.all(stale.map(function (r) {
+      return Team.updatePipelineEntry(r.grant_id, { stage: "interested", budget_entry_id: null, decided_at: null });
+    })).then(function () { return true; }).catch(function (err) {
+      console.error(err);
+      return false;
+    });
   }
 
   function approvedGrantRow(row) {
@@ -341,8 +405,9 @@
       ]));
       return;
     }
-    tracked.filter(function (r) { return !r.budget_entry_id; }).forEach(function (r) { host.appendChild(potentialGrantRow(r)); });
+    tracked.filter(function (r) { return !r.budget_entry_id && !isDenied(r); }).forEach(function (r) { host.appendChild(potentialGrantRow(r)); });
     tracked.filter(function (r) { return r.budget_entry_id; }).forEach(function (r) { host.appendChild(approvedGrantRow(r)); });
+    tracked.filter(isDenied).forEach(function (r) { host.appendChild(deniedGrantRow(r)); });
   }
 
   function renderSponsors() {
@@ -423,6 +488,9 @@
       entries = res[0];
       sponsors = res[1];
       savedGrants = res[2];
+      return resetStaleDecisions();
+    }).then(function (didReset) {
+      if (didReset) return load();
       render();
     }).catch(function (err) { console.error(err); });
   }

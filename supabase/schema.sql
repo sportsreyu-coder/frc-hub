@@ -1175,6 +1175,12 @@ create index if not exists saved_grants_team_idx on public.saved_grants (team_id
 alter table public.saved_grants add column if not exists on_budget boolean not null default false;
 alter table public.saved_grants add column if not exists budget_entry_id uuid references public.budget_entries (id) on delete set null;
 
+-- When a potential grant on the budget was marked approved or denied. The
+-- budget page resets decisions from an earlier calendar year back to
+-- potential on load (the logged transaction itself stays), since most
+-- grants are re-applied for every season.
+alter table public.saved_grants add column if not exists decided_at timestamptz;
+
 -- ---- Reminders + calendar subscription feed (G4) ----
 --
 -- Both features need something running outside anyone's browser: the

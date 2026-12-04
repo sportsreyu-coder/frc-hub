@@ -470,14 +470,14 @@
     document.getElementById("dashboard-section").hidden = false;
     document.getElementById("app").classList.add("is-dashboard");
     document.getElementById("signed-in-email").textContent = currentUser.email || "";
-    document.title = "Account — FRC Hub";
+    document.title = "FRC Hub — Account";
     loadProfile();
   }
 
   function showSignedOut() {
     document.getElementById("auth-section").hidden = false;
     document.getElementById("dashboard-section").hidden = true;
-    document.title = "Sign In — FRC Hub";
+    document.title = "FRC Hub — Sign In";
     document.getElementById("app").classList.remove("is-dashboard");
     if (window.FRCAuth && !window.__acctAutoOpened) { window.__acctAutoOpened = true; window.FRCAuth.open({ mode: "signin" }); }
   }
