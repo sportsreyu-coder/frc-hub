@@ -146,7 +146,46 @@
     return "Verified " + MONTH_SHORT[d.getUTCMonth()] + " " + d.getUTCFullYear();
   }
 
+  // Safety-sign signal for a grant, built on describe(): { tone, word, label, key }.
+  // tone picks the header band (danger / warning / caution / notice / safe /
+  // closed); word is the sign's signal word, so urgency never rides on
+  // color alone; label is describe()'s plain-language status.
+  function signal(grant, today) {
+    today = startOfDay(today instanceof Date ? today : new Date());
+    var d = describe(grant, today);
+    var out = { key: d.key, label: d.label, tone: "caution", word: "Check" };
+    if (d.key === "closing-soon") {
+      var days = Math.round((parseDate(grant.closeDate) - today) / 86400000);
+      out.tone = days <= 7 ? "danger" : "warning";
+      out.word = days <= 7 ? "Urgent" : "Soon";
+    } else if (d.key === "open") {
+      out.tone = "safe"; out.word = "Open";
+      var left = Math.round((parseDate(grant.closeDate) - today) / 86400000);
+      if (!isNaN(left)) out.label = "Closes in " + left + " days";
+    } else if (d.key === "rolling") {
+      out.tone = "safe"; out.word = "Open"; out.label = "Rolling, no deadline";
+    } else if (d.key === "upcoming") {
+      out.tone = "notice"; out.word = "Upcoming";
+    } else if (d.key === "closed") {
+      out.tone = "closed"; out.word = "Closed";
+    }
+    return out;
+  }
+
+  // Age bucket for a lastVerified date, so freshly checked listings can
+  // print their stamp darkest: "fresh" (< 2 months), "recent" (< 6), "aging".
+  function verifiedAge(lastVerified, today) {
+    if (!lastVerified) return null;
+    var d = new Date(lastVerified);
+    if (isNaN(d.getTime())) return null;
+    today = today instanceof Date ? today : new Date();
+    var months = (today.getFullYear() - d.getFullYear()) * 12 + (today.getMonth() - d.getMonth());
+    return months < 2 ? "fresh" : months < 6 ? "recent" : "aging";
+  }
+
   window.GrantStatus = {
+    signal: signal,
+    verifiedAge: verifiedAge,
     getGrantStatus: getGrantStatus,
     parseDate: parseDate,
     isCurrentlyOpen: isCurrentlyOpen,

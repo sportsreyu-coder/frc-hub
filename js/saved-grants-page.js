@@ -66,7 +66,7 @@
   }
 
   function grantCard(g) {
-    var p = GrantStatus.describe(g);
+    var sig = GrantStatus.signal(g);
     var saveBtn = el("button", {
       type: "button",
       class: "gc-save-btn is-saved",
@@ -82,10 +82,13 @@
     });
 
     return el("article", { class: "grant-card" }, [
+      el("div", { class: "sign-band tone-" + sig.tone }, [
+        el("span", { class: "sign-word" }, [sig.word]),
+        el("span", { class: "sign-detail" }, [sig.label]),
+      ]),
       saveBtn,
       el("div", { class: "gc-top" }, [
         el("h2", { class: "gc-name" }, [g.name]),
-        el("span", { class: "pill " + p.cls }, [p.label]),
       ]),
       el("div", { class: "gc-dates" }, [datesLine(g)]),
       g.notes ? el("p", { class: "gc-notes" }, [g.notes]) : null,
