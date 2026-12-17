@@ -1060,7 +1060,7 @@ main.site-main {
   background: transparent; color: var(--text); font: inherit; font-size: 14px; cursor: pointer; text-decoration: none;
 }
 .gc-menu-item:hover, .gc-menu-item:focus-visible { background: var(--accent-soft); color: var(--text); }
-.grant-card > .gc-top { margin-right: 30px; }
+.grant-card > .gc-top { margin-right: 64px; }
 
 .great-fit-badge {
   align-self: flex-start;
@@ -4003,7 +4003,7 @@ html:not([data-auth="in"]) #dashboard-view { display: none; }
 .lp-arc {
   position: absolute;
   left: 50%;
-  top: 74svh;
+  top: var(--arc-y, 74svh);
   z-index: 0;
   width: max(1800px, 160vw);
   aspect-ratio: 2.3 / 1;
@@ -4045,7 +4045,7 @@ html:not([data-auth="in"]) #dashboard-view { display: none; }
   .lp-hero[data-enter] .lp-card { animation: lp-card-fill 700ms var(--ease-out) 1150ms both; }
   .lp-hero[data-enter] .lp-card-wire rect { animation: lp-wire 1500ms var(--ease-in-out) 450ms both; }
   .lp-hero[data-enter] .lp-card > :not(.lp-card-wire) { animation: lp-rise 700ms var(--ease-out) 1250ms both; }
-  .lp-row { animation: lp-rise 600ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms + 1350ms); }
+  .lp-hero[data-enter] .lp-row { animation: lp-rise 600ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms + 1350ms); }
 }
 @keyframes lp-rise {
   from { opacity: 0.001; transform: translateY(14px); filter: blur(6px); }
@@ -4074,6 +4074,7 @@ html:not([data-auth="in"]) #dashboard-view { display: none; }
           mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 .lp-marquee-track {
+  scroll-padding-inline: 8%;
   display: flex;
   gap: 40px;
   overflow-x: auto;
@@ -4509,7 +4510,7 @@ textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
   box-shadow: none;
 }
 
-.grant-card { gap: 10px; padding: 18px 48px 18px 18px; }
+.grant-card { gap: 10px; padding: 18px; }
 .grant-card > .sign-band { margin: 2px 0 0; }
 .grant-card .gc-menu { border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
 .grant-card.is-boosted { border-color: var(--accent-border); box-shadow: 0 0 0 1px var(--accent-border); }
@@ -4640,3 +4641,15 @@ html:not([data-auth="in"]) body:has(#landing) .footer-links a { color: #b3bbcc; 
 body { min-height: 100svh; display: flex; flex-direction: column; }
 body > .site-footer { margin-top: auto; }
 body > main, body > .lp, body > section, body > div:not(.modal-overlay) { width: 100%; }
+
+/* Finish-review fixes */
+.nav-cta { display: inline-flex; align-items: center; justify-content: center; }
+.view-tab.active, .subnav-tab.active { background: var(--ink); border-color: var(--ink); color: var(--bg-card); }
+.view-tab:not(.active):hover, .subnav-tab:not(.active):hover { border-color: var(--border-strong); color: var(--text); }
+.pace-eyebrow { display: none; }
+.stat-card .label { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 13px; color: var(--text-dim); }
+.dash-mini-label { display: inline-flex; align-items: center; gap: 8px; justify-content: flex-start; min-width: 0; }
+.dash-mini-status { font-size: 12.5px; margin-left: auto; padding-left: 12px; white-space: nowrap; }
+.featured-deadline .flabel, .assign-popover-label { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.am-pane .submit-btn, .am-ghost { text-transform: none !important; letter-spacing: 0 !important; font-size: 14px !important; font-weight: 500; }
+.simple-card .badge, .team-badge, .team-tag { text-transform: none; letter-spacing: 0; }

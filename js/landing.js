@@ -36,14 +36,35 @@
   (function headerTone() {
     var header = document.querySelector(".site-header");
     var bands = document.querySelectorAll(".lp-hero, .lp-closing");
-    if (!header || !bands.length || !("IntersectionObserver" in window)) return;
-    var over = new Set();
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) over.add(e.target); else over.delete(e.target); });
-      var landingShown = root.getAttribute("data-auth") !== "in";
-      document.body.classList.toggle("over-night", landingShown && over.size > 0);
-    }, { rootMargin: "0px 0px -100% 0px" });
-    bands.forEach(function (b) { io.observe(b); });
+    if (!header || !bands.length) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var line = header.getBoundingClientRect().height / 2;
+      var over = false;
+      bands.forEach(function (b) { var r = b.getBoundingClientRect(); if (r.top <= line && r.bottom > line) over = true; });
+      document.body.classList.toggle("over-night", over && root.getAttribute("data-auth") !== "in");
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", update);
+    new MutationObserver(update).observe(root, { attributes: true, attributeFilter: ["data-auth"] });
+    update();
+  })();
+
+  // ---- Horizon: sit the arc just below the top of the product card ----
+
+  (function placeArc() {
+    var hero = document.querySelector(".lp-hero");
+    var card = hero && hero.querySelector(".lp-card");
+    if (!card) return;
+    var queued = false;
+    function place() {
+      queued = false;
+      var y = card.getBoundingClientRect().top - hero.getBoundingClientRect().top + 68;
+      hero.style.setProperty("--arc-y", Math.round(y) + "px");
+    }
+    window.addEventListener("resize", function () { if (!queued) { queued = true; requestAnimationFrame(place); } });
+    place();
   })();
 
   // ---- Kickoff countdown (first Saturday of January, same rule as season-core.js) ----
@@ -117,7 +138,7 @@
       var sig = GS.signal(g);
       var row = el("a", "lp-row");
       row.href = "grants.html?q=" + encodeURIComponent(g.name);
-      row.style.setProperty("--i", i);
+      row.style.animationDelay = (Math.max(0, 1350 - performance.now()) + i * 60) + "ms";
       var dot = el("span", "status-dot tone-" + sig.tone);
       dot.setAttribute("aria-hidden", "true");
       row.appendChild(dot);
