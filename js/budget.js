@@ -101,11 +101,6 @@
     });
     var fill = el("div", { class: "thermo-fill", style: "height:" + fillPct + "%;" });
     fill.appendChild(el("div", { class: "thermo-fill-sheen" }));
-    if (fillPct > 0 && !complete) {
-      [0, 0.9, 1.7].forEach(function (delay) {
-        fill.appendChild(el("div", { class: "thermo-bubble", style: "animation-delay:" + delay + "s; left:" + (35 + delay * 10) + "%;" }));
-      });
-    }
     tube.appendChild(fill);
 
     var bulb = el("div", { class: "thermo-bulb" + (income > 0 ? " is-filled" : "") });
