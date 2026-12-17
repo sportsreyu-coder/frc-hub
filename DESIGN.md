@@ -285,6 +285,19 @@ Landing entrance (runs once, only under `prefers-reduced-motion: no-preference`)
 
 Hover lifts are gated to `(hover: hover) and (pointer: fine)`. Dropdowns open 160ms from scale(0.97). FAQ plus rotates 45° in 220ms.
 
+## Liquid glass (current default)
+
+This section supersedes the light-first defaults described elsewhere in this document where they conflict.
+
+- **Night glass is the default theme.** Visitors get `data-theme="dark"` unless they chose light (`frcgrants_theme = "light"`). Light glass is the alternative.
+- **One lit ground behind every page.** `body::before` is a fixed layer of soft blue light pools over the ground (`--bg` #05070d night, #eef1f7 light). It drifts up to ~24px toward the pointer (`--amb-x`, `--amb-y`, set by `js/fx.js`) and stays still under reduced motion.
+- **Panes are frosted.** `--bg-card` is translucent (night `rgba(255,255,255,.045)`, light `rgba(255,255,255,.62)`) with a 1px top highlight (`--glass-edge`). Dashboard, stat, account and settings cards add `backdrop-filter: blur(18px) saturate(1.4)`; long lists such as grant cards don't, for speed.
+- **Floating glass.** Menus, popovers and dialogs use `--glass-strong` with a 26px blur so they stay readable over anything.
+- **Text on ink** uses `--on-ink`, never `--bg-card`.
+- **The horizon** stays on the landing hero, the closing band and the signed-in homepage (`.dash-arc`, placed via `--arc-y` under the first row of cards). In night glass the landing hero fades into the ground instead of ending on a band edge.
+- **Pointer light.** On fine pointers, panes show a soft `--spot` glow under the cursor (`--mx`, `--my`). Primary pills get a blue halo on hover.
+- **Motion.** The homepage always enters, signed in or out. Page heads rise once on load. Headline numbers count up the first time they're seen. All of it is off under reduced motion.
+
 ## Do's and Don'ts
 
 ### Do:

@@ -20,9 +20,9 @@
 
   function current() {
     try {
-      return localStorage.getItem(KEY) === "dark" ? "dark" : "light";
+      return localStorage.getItem(KEY) === "light" ? "light" : "dark";
     } catch (e) {
-      return "light";
+      return "dark";
     }
   }
 

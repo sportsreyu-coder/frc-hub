@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>(function(){try{if(localStorage.getItem('frcgrants_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<script>(function(){try{if(localStorage.getItem('frcgrants_theme')!=='light')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FRC Hub — Budget &amp; Sponsors</title>
 <meta name="description" content="Track your FRC team's income, expenses, fundraising goal, and sponsor pipeline.">
@@ -182,6 +182,7 @@
 <script src="js/team.js"></script>
 <script src="js/auth-modal.js"></script>
 <script src="js/theme.js"></script>
+<script src="js/fx.js" defer></script>
 <script src="js/mobile-nav.js"></script>
 <script src="js/nav-dropdown.js"></script>
 <script src="js/budget.js"></script>
