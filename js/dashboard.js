@@ -112,8 +112,13 @@
 
         var list = el("div", { class: "dash-mini-list" });
         soon.forEach(function (g) {
+          var sig = window.GrantStatus.signal(g);
           list.appendChild(el("div", { class: "dash-mini-row" }, [
-            el("span", { class: "dash-mini-label" }, [g.name]),
+            el("span", { class: "dash-mini-label" }, [
+              el("span", { class: "status-dot tone-" + sig.tone, "aria-hidden": "true" }),
+              g.name,
+            ]),
+            el("span", { class: "dash-mini-status tone-text-" + sig.tone }, [sig.label]),
             el("span", { class: "dash-mini-date" }, [window.GrantStatus.formatDeadline(window.GrantStatus.parseDate(g.closeDate))]),
           ]));
         });

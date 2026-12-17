@@ -16,6 +16,7 @@
     if (signedIn) root.setAttribute("data-auth", "in");
     else root.removeAttribute("data-auth");
     if (signedIn && !was) window.scrollTo(0, 0);
+    if (signedIn) document.body.classList.remove("over-night");
   }
 
   var sb = window.__frcHubSupabase;
@@ -29,6 +30,42 @@
   } else {
     setSignedIn(false);
   }
+
+  // ---- Header tone: dark glass only while it sits over a night band ----
+
+  (function headerTone() {
+    var header = document.querySelector(".site-header");
+    var bands = document.querySelectorAll(".lp-hero, .lp-closing");
+    if (!header || !bands.length) return;
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var line = header.getBoundingClientRect().height / 2;
+      var over = false;
+      bands.forEach(function (b) { var r = b.getBoundingClientRect(); if (r.top <= line && r.bottom > line) over = true; });
+      document.body.classList.toggle("over-night", over && root.getAttribute("data-auth") !== "in");
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", update);
+    new MutationObserver(update).observe(root, { attributes: true, attributeFilter: ["data-auth"] });
+    update();
+  })();
+
+  // ---- Horizon: sit the arc just below the top of the product card ----
+
+  (function placeArc() {
+    var hero = document.querySelector(".lp-hero");
+    var card = hero && hero.querySelector(".lp-card");
+    if (!card) return;
+    var queued = false;
+    function place() {
+      queued = false;
+      var y = card.getBoundingClientRect().top - hero.getBoundingClientRect().top + 68;
+      hero.style.setProperty("--arc-y", Math.round(y) + "px");
+    }
+    window.addEventListener("resize", function () { if (!queued) { queued = true; requestAnimationFrame(place); } });
+    place();
+  })();
 
   // ---- Kickoff countdown (first Saturday of January, same rule as season-core.js) ----
 
@@ -93,22 +130,29 @@
       .slice(0, 4) : [];
     preview.innerHTML = "";
     if (!soon.length) {
-      preview.appendChild(el("div", "dash-mini-row")).appendChild(el("span", "dash-mini-label", "No deadlines published right now."));
+      var none = el("div", "lp-row");
+      none.appendChild(el("span", "lp-row-name", "No deadlines published right now."));
+      preview.appendChild(none);
     }
-    soon.forEach(function (g) {
-      var row = el("div", "dash-mini-row");
-      row.appendChild(el("span", "dash-mini-label", g.name));
-      row.appendChild(el("span", "dash-mini-date", GS.formatDeadline(GS.parseDate(g.closeDate))));
+    soon.forEach(function (g, i) {
+      var sig = GS.signal(g);
+      var row = el("a", "lp-row");
+      row.href = "grants.html?q=" + encodeURIComponent(g.name);
+      row.style.animationDelay = (Math.max(0, 1350 - performance.now()) + i * 60) + "ms";
+      var dot = el("span", "status-dot tone-" + sig.tone);
+      dot.setAttribute("aria-hidden", "true");
+      row.appendChild(dot);
+      row.appendChild(el("span", "lp-row-name", g.name));
+      row.appendChild(el("span", "lp-row-status tone-text-" + sig.tone, sig.label));
+      row.appendChild(el("span", "lp-row-date", GS.formatDeadline(GS.parseDate(g.closeDate))));
       preview.appendChild(row);
     });
 
-    // Funder marquee: names rendered twice so the loop is seamless.
+    // Grantor tape: a hand-scrolled strip of names (no auto motion).
     var names = grants.map(function (g) { return g.name; });
     var track = document.getElementById("lp-marquee-track");
     var shown = names.slice(0, 28);
-    [0, 1].forEach(function () {
-      shown.forEach(function (name) { track.appendChild(el("span", "lp-funder", name)); });
-    });
+    shown.forEach(function (name) { var f = el("span", "lp-funder", name); f.setAttribute("role", "listitem"); track.appendChild(f); });
     var more = names.length - shown.length;
     if (more > 0) {
       document.getElementById("lp-marquee-more").textContent =

@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T00:00:00Z",
+  "title": "Design System: FRC Hub",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#0b0c0f",
+        "tonalRamp": [
+          "#0b0c0f",
+          "#1d2027",
+          "#30343d",
+          "#474d58",
+          "#6b7280",
+          "#a3a9b3",
+          "#d4d8de",
+          "#f3f4f6"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "canonical": "#2857e6",
+        "tonalRamp": [
+          "#0c1a4a",
+          "#14286f",
+          "#1d47c9",
+          "#2857e6",
+          "#5b80f0",
+          "#7d9dff",
+          "#c9d7fd",
+          "#edf2ff"
+        ]
+      },
+      "night": {
+        "role": "tertiary",
+        "displayName": "Night",
+        "canonical": "#05070d",
+        "tonalRamp": [
+          "#05070d",
+          "#0a0e1a",
+          "#111a33",
+          "#1b2a55",
+          "#26386b",
+          "#3b6cff",
+          "#b9cbff",
+          "#dfe7ff"
+        ]
+      },
+      "glow": {
+        "role": "tertiary",
+        "displayName": "Horizon Glow",
+        "canonical": "#3b6cff",
+        "tonalRamp": [
+          "#0f1e5c",
+          "#1a3399",
+          "#2857e6",
+          "#3b6cff",
+          "#6f93ff",
+          "#9db5ff",
+          "#b9cbff",
+          "#dfe7ff"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f6f7f9",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#111318",
+          "#171a20",
+          "#22262e",
+          "#c9ced6",
+          "#e3e6eb",
+          "#eff1f4",
+          "#f6f7f9"
+        ]
+      },
+      "tone-danger": {
+        "role": "status",
+        "displayName": "Danger",
+        "canonical": "#d92d20",
+        "tonalRamp": [
+          "#4a0f0a",
+          "#7a1912",
+          "#b42318",
+          "#d92d20",
+          "#f0675c",
+          "#ff8a80",
+          "#f4b7b1",
+          "#fdecea"
+        ]
+      },
+      "tone-warning": {
+        "role": "status",
+        "displayName": "Warning",
+        "canonical": "#e46a00",
+        "tonalRamp": [
+          "#4a2300",
+          "#7a3a00",
+          "#b54708",
+          "#e46a00",
+          "#ff8f33",
+          "#ffb366",
+          "#ffd6ad",
+          "#fff1e2"
+        ]
+      },
+      "tone-caution": {
+        "role": "status",
+        "displayName": "Caution",
+        "canonical": "#ca8a04",
+        "tonalRamp": [
+          "#3d2a00",
+          "#5e4100",
+          "#8a5a00",
+          "#ca8a04",
+          "#e3a008",
+          "#f5c451",
+          "#f9e0a3",
+          "#fdf4e2"
+        ]
+      },
+      "tone-safe": {
+        "role": "status",
+        "displayName": "Safe",
+        "canonical": "#16a34a",
+        "tonalRamp": [
+          "#0a3a1c",
+          "#105e2c",
+          "#157f3c",
+          "#16a34a",
+          "#3fc271",
+          "#5fd68d",
+          "#b5ecc9",
+          "#e9f7ee"
+        ]
+      },
+      "tone-notice": {
+        "role": "status",
+        "displayName": "Notice",
+        "canonical": "#2f62f5",
+        "tonalRamp": [
+          "#0c1a4a",
+          "#14286f",
+          "#1f4fd8",
+          "#2f62f5",
+          "#6d8ff8",
+          "#9db5ff",
+          "#c9d7fd",
+          "#edf2ff"
+        ]
+      },
+      "tone-closed": {
+        "role": "status",
+        "displayName": "Closed",
+        "canonical": "#98a2b3",
+        "tonalRamp": [
+          "#1d2027",
+          "#353b46",
+          "#5f6774",
+          "#98a2b3",
+          "#9aa2af",
+          "#c9ced6",
+          "#e3e6eb",
+          "#eff1f4"
+        ]
+      }
+    },
+    "darkTheme": {
+      "paper": "#0a0b0f",
+      "card": "#111318",
+      "soft": "#171a20",
+      "hairline": "#22262e",
+      "hairline-strong": "#353b46",
+      "ink": "#f3f4f6",
+      "text-dim": "#b6bcc6",
+      "text-faint": "#939aa6",
+      "text-faint2": "#8d94a1",
+      "accent": "#7d9dff",
+      "accent-hover": "#a3bbff",
+      "accent-soft": "#111a33",
+      "accent-border": "#26386b",
+      "tone-danger-text": "#ff8a80",
+      "tone-warning-text": "#ffb366",
+      "tone-caution-text": "#f5c451",
+      "tone-notice-text": "#9db5ff",
+      "tone-safe-text": "#5fd68d",
+      "tone-closed-text": "#9aa2af",
+      "header-bg": "rgba(10, 11, 15, 0.72)"
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing hero statement only; second line in night-muted."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "App page heads and category bars."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Landing section heads."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3s, list names, FAQ questions."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Intro paragraphs, 44 to 48ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default copy with tabular numerals."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sentence-case card titles, filter names, captions."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Deadlines with year, step numbers, date codes."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift",
+        "value": "0 1px 2px rgba(16, 24, 40, 0.04), 0 12px 32px -18px rgba(16, 24, 40, 0.22)",
+        "purpose": "Menus, mobile nav sheet, hovered cards."
+      },
+      {
+        "name": "lift-dark",
+        "value": "0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -18px rgba(0, 0, 0, 0.8)",
+        "purpose": "Lift in dark theme."
+      },
+      {
+        "name": "hero-card-float",
+        "value": "0 30px 80px -30px rgba(0, 0, 0, 0.8)",
+        "purpose": "Frosted hero card on night."
+      },
+      {
+        "name": "horizon-bloom",
+        "value": "0 -4px 18px 0 rgba(170, 195, 255, 0.85), 0 -18px 70px 6px rgba(59, 108, 255, 0.7), 0 -60px 180px 30px rgba(59, 108, 255, 0.3)",
+        "purpose": "Landing horizon arc rim."
+      },
+      {
+        "name": "panel-horizon",
+        "value": "0 -8px 40px rgba(59, 108, 255, 0.45)",
+        "purpose": "Mini arc on featured and auth night panels."
+      },
+      {
+        "name": "focus-ring-field",
+        "value": "0 0 0 4px var(--accent-soft)",
+        "purpose": "Focused search and sort fields."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Entrances, presses, hover lifts."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Hero card wireframe draw."
+      },
+      {
+        "name": "press",
+        "value": "transform: scale(0.97) 160ms ease-out",
+        "purpose": "Buttons on :active; 0.94 for circular icon buttons."
+      },
+      {
+        "name": "color",
+        "value": "150ms ease",
+        "purpose": "Color, border and background transitions."
+      },
+      {
+        "name": "lp-rise",
+        "value": "900ms ease-out, translateY(14px) + blur(6px) to none, stagger 90ms from 80ms",
+        "purpose": "Headline group entrance."
+      },
+      {
+        "name": "lp-horizon",
+        "value": "1800ms ease-out from translate(-50%, 40vh) at 100ms",
+        "purpose": "Horizon rises once."
+      },
+      {
+        "name": "lp-wire",
+        "value": "1500ms ease-in-out at 450ms",
+        "purpose": "Card outline draws then fades."
+      },
+      {
+        "name": "lp-card-fill",
+        "value": "700ms ease-out at 1150ms",
+        "purpose": "Card glass fills in."
+      },
+      {
+        "name": "lp-row-stagger",
+        "value": "600ms ease-out, 60ms stagger from 1350ms",
+        "purpose": "Live rows rise."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "entrance only under prefers-reduced-motion: no-preference",
+        "purpose": "Reduced motion shows final state."
+      },
+      {
+        "name": "hover-gate",
+        "value": "(hover: hover) and (pointer: fine)",
+        "purpose": "Card lifts only on fine pointers."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "640px"
+      },
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "nav-collapse",
+        "value": "1100px"
+      },
+      {
+        "name": "wrap-max",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink pill for the main action.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Create a free team</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:1px solid transparent;border-radius:999px;font:500 14.5px/1 Geist,system-ui,sans-serif;letter-spacing:-0.01em;cursor:pointer;transition:opacity 150ms ease,border-color 150ms ease,background-color 150ms ease,transform 160ms cubic-bezier(0.23,1,0.32,1)}.ds-btn:active{transform:scale(0.97)}.ds-btn:focus-visible{outline:2px solid #2857e6;outline-offset:2px}.ds-btn-primary{background:#0b0c0f;color:#fff}.ds-btn-primary:hover{opacity:0.86}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary pill on daylight surfaces.",
+      "html": "<button class=\"ds-btn ds-btn-quiet\">Browse grants</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;font:500 14.5px/1 Geist,system-ui,sans-serif;letter-spacing:-0.01em;cursor:pointer;transition:border-color 150ms ease,transform 160ms cubic-bezier(0.23,1,0.32,1)}.ds-btn:active{transform:scale(0.97)}.ds-btn:focus-visible{outline:2px solid #2857e6;outline-offset:2px}.ds-btn-quiet{background:#fff;color:#0b0c0f;border:1px solid #c9ced6}.ds-btn-quiet:hover{border-color:#5f6774}"
+    },
+    {
+      "name": "Night Buttons",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "White and outline pills on a night band.",
+      "html": "<div class=\"ds-night\"><button class=\"ds-btn ds-btn-light\">Create a free team</button> <button class=\"ds-btn ds-btn-outline\">Browse grants</button></div>",
+      "css": ".ds-night{background:#05070d;padding:24px;display:flex;gap:10px}.ds-btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font:500 14.5px/1 Geist,system-ui,sans-serif;cursor:pointer;transition:background-color 150ms ease,border-color 150ms ease,transform 160ms cubic-bezier(0.23,1,0.32,1)}.ds-btn:active{transform:scale(0.97)}.ds-btn:focus-visible{outline:2px solid #b9cbff;outline-offset:2px}.ds-btn-light{background:#fff;color:#05070d}.ds-btn-light:hover{background:#b9cbff}.ds-btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,0.26)}.ds-btn-outline:hover{border-color:rgba(255,255,255,0.6)}"
+    },
+    {
+      "name": "Status Sign",
+      "kind": "chip",
+      "refersTo": "status-chip",
+      "description": "Dot plus word plus detail for a grant's deadline status.",
+      "html": "<div class=\"ds-sign\"><span class=\"ds-word ds-danger\">Urgent</span><span class=\"ds-detail\">Closes in 5 days</span></div><div class=\"ds-sign\"><span class=\"ds-word ds-safe\">Open</span><span class=\"ds-detail\">Closes in 31 days</span></div>",
+      "css": ".ds-sign{display:flex;align-items:center;gap:8px;font:13px/1.3 Geist,system-ui,sans-serif;margin:4px 0}.ds-word{display:inline-flex;align-items:center;gap:7px;font-weight:550}.ds-word::before{content:\"\";width:7px;height:7px;border-radius:50%}.ds-danger{color:#b42318}.ds-danger::before{background:#d92d20}.ds-safe{color:#157f3c}.ds-safe::before{background:#16a34a}.ds-detail{color:#5f6774}.ds-detail::before{content:\"\\00b7\";margin-right:8px;color:#c9ced6}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat white surface; lifts on fine-pointer hover.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-label\">Grants closing soon</span><span class=\"ds-head\">3 this week</span></a>",
+      "css": ".ds-card{display:flex;flex-direction:column;gap:12px;padding:22px 24px;background:#fff;border:1px solid #e3e6eb;border-radius:14px;color:#0b0c0f;text-decoration:none;font-family:Geist,system-ui,sans-serif;transition:transform 200ms cubic-bezier(0.23,1,0.32,1),box-shadow 200ms cubic-bezier(0.23,1,0.32,1),border-color 150ms ease}.ds-card:hover{transform:translateY(-2px);border-color:#c9ced6;box-shadow:0 1px 2px rgba(16,24,40,0.04),0 12px 32px -18px rgba(16,24,40,0.22)}.ds-card:focus-visible{outline:2px solid #2857e6;outline-offset:2px}.ds-label{font-size:13px;font-weight:500;color:#5f6774}.ds-head{font-size:28px;font-weight:500;letter-spacing:-0.03em;line-height:1.1}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-cta",
+      "description": "Glass header with pill nav links and ink CTA.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-active\" href=\"#\">Dashboard</a><a href=\"#\">Scholarships</a><a href=\"#\">Forum</a><a class=\"ds-cta\" href=\"#\">Sign in</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:2px;height:64px;padding:0 20px;background:rgba(246,247,249,0.78);backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid #e3e6eb;font:450 14px Geist,system-ui,sans-serif}.ds-nav a{padding:7px 12px;border-radius:999px;color:#474d58;text-decoration:none;transition:color 150ms ease}.ds-nav a:hover{color:#0b0c0f}.ds-nav a:focus-visible{outline:2px solid #2857e6;outline-offset:2px}.ds-nav .ds-active{background:#eff1f4;color:#0b0c0f}.ds-nav .ds-cta{margin-left:auto;background:#0b0c0f;color:#fff;font-weight:500;font-size:13.5px;padding:7px 15px}.ds-nav .ds-cta:active{transform:scale(0.97)}"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "card",
+      "description": "Hairline field with blue focus ring.",
+      "html": "<input class=\"ds-input\" placeholder=\"Search grants\">",
+      "css": ".ds-input{height:44px;padding:0 14px;border:1px solid #c9ced6;border-radius:10px;background:#fff;color:#0b0c0f;font:15.5px Geist,system-ui,sans-serif;caret-color:#2857e6;transition:border-color 150ms ease,box-shadow 150ms ease}.ds-input::placeholder{color:#6b7280}.ds-input:hover{border-color:#5f6774}.ds-input:focus{outline:none;border-color:#2857e6;box-shadow:0 0 0 4px #edf2ff}"
+    },
+    {
+      "name": "Night Band with Horizon",
+      "kind": "custom",
+      "refersTo": "night-panel",
+      "description": "Night panel lit by one horizon arc rim.",
+      "html": "<div class=\"ds-band\"><p class=\"ds-h\">Find the money.<span>Run the season.</span></p></div>",
+      "css": ".ds-band{position:relative;overflow:hidden;background:#05070d;border-radius:18px;padding:48px 24px 120px;text-align:center;font-family:Geist,system-ui,sans-serif}.ds-band::after{content:\"\";position:absolute;left:-20%;right:-20%;bottom:-70%;height:100%;border-radius:50%;border-top:2px solid #dfe7ff;box-shadow:0 -4px 18px rgba(170,195,255,0.85),0 -18px 70px 6px rgba(59,108,255,0.7)}.ds-h{margin:0;color:#fff;font-size:44px;font-weight:400;line-height:1;letter-spacing:-0.05em}.ds-h span{display:block;color:#7d869a}"
+    },
+    {
+      "name": "Hero Product Card Row",
+      "kind": "custom",
+      "refersTo": "hero-card",
+      "description": "Frosted card row: dot, name, status, mono date.",
+      "html": "<div class=\"ds-wrap\"><div class=\"ds-glass\"><a class=\"ds-row\" href=\"#\"><span class=\"ds-dot\"></span><span>Pitsco</span><span class=\"ds-st\">Closes in 14 days</span><span class=\"ds-date\">Dec 31, 2026</span></a></div></div>",
+      "css": ".ds-wrap{background:#05070d;padding:24px}.ds-glass{padding:10px;border-radius:18px;background:rgba(9,12,22,0.62);border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(22px) saturate(1.4);box-shadow:0 30px 80px -30px rgba(0,0,0,0.8)}.ds-row{display:grid;grid-template-columns:8px 1fr auto auto;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:#eef1f7;text-decoration:none;font:14.5px Geist,system-ui,sans-serif;transition:background-color 150ms ease}.ds-row:hover{background:rgba(255,255,255,0.06)}.ds-row:focus-visible{outline:2px solid #b9cbff}.ds-dot{width:8px;height:8px;border-radius:50%;background:#e46a00}.ds-st{font-size:12.5px;color:#ffbd7a}.ds-date{font:12px 'Geist Mono',ui-monospace,monospace;color:#9aa3b5}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Night Horizon, Daylight Desk",
+    "overview": "FRC Hub is quiet, minimal and calm. Most of the site is a daylight desk: a cool paper ground, white surfaces drawn with 1px hairlines, near-black ink for every primary action, and thin, tightly tracked Geist display type. The persuasive moments (the signed-out hero, the closing band, the dashboard's featured panel, the auth side panel) drop to night and are lit by one thing: a single blue horizon arc. Product UI, not decoration, carries the proof; the hero's frosted card holds a working search and live deadline rows from `data/grants.json`.\n\nThe system refuses the busy SaaS dashboard landing (gradient blobs, feature-card grids, testimonial walls) and the cream-serif editorial default. Color is reserved for meaning: the blue accent marks links, focus and selection; the tone palette marks deadline status; everything else is ink on paper.\n\nLight and dark themes share one structure. Night bands stay night in both themes; the daylight desk inverts to a near-black desk (`data-theme=\"dark\"`).",
+    "keyCharacteristics": [
+      "Paper ground, white cards, 1px hairlines, 14px card radius, almost no shadow at rest.",
+      "Ink pill buttons; blue is for links, focus and selection, not for buttons.",
+      "One luminous element per night band: a horizon arc, never a field of glows.",
+      "Status is a colored dot plus a word, never color alone.",
+      "Light Geist display weights (400 to 500) with negative tracking; Geist Mono for dates and codes.",
+      "Motion is short, eased out, and gated behind `prefers-reduced-motion: no-preference` and `(hover: hover) and (pointer: fine)`."
+    ],
+    "rules": [
+      {
+        "name": "The Dot-and-Word Rule",
+        "body": "Every status shows a colored dot and a word (Urgent, Soon, Check, Upcoming, Open, Closed), with the dot in the tone color and the word in its `-text` variant; color alone never carries status.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-Not-Blue Rule",
+        "body": "Buttons are ink (or white on night); blue is spent only on links, focus, selection and soft informational fills.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Violet Rule",
+        "body": "The palette has no violet or purple; the only hue outside neutrals and status tones is the one blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence-Case Rule",
+        "body": "Labels, badges, buttons and tabs are sentence case with zero letter-spacing; no uppercase tracked labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Light Rule",
+        "body": "Each night band has exactly one light source, its horizon arc; it rises once on load and then holds still.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** pair every status color with its word and use the `-text` variant (#b42318, #b54708, #8a5a00, #1f4fd8, #157f3c, #5f6774) for type.",
+      "**Do** use ink pills (#0b0c0f, 999px, 44px) for primary actions and white/outline pills on night.",
+      "**Do** keep cards flat at rest (1px #e3e6eb, 14px radius) and reserve the Lift shadow for hover and floating menus.",
+      "**Do** show deadlines in Geist Mono with the year always included.",
+      "**Do** gate entrance motion behind `prefers-reduced-motion: no-preference` and hover lifts behind fine pointers."
+    ],
+    "donts": [
+      "**Don't** introduce violet or purple anywhere in the UI palette.",
+      "**Don't** use one-sided accent borders (a thick colored left or right stripe on cards, rows or callouts).",
+      "**Don't** put uppercase, letter-spaced eyebrow or kicker labels above headings.",
+      "**Don't** loop glows or ambient animation; the horizon moves once and holds.",
+      "**Don't** add a second light source, gradient blob or decorative glow to a night band.",
+      "**Don't** use blue fills for buttons."
+    ]
+  }
+}

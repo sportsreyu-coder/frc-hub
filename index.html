@@ -9,7 +9,7 @@
 <meta name="description" content="Your FRC team's home base: season pace, grants closing soon, and everything else in one place.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
@@ -55,124 +55,88 @@
     <div class="account-slot" id="account-slot">
       <a href="account.html" class="nav-cta">Sign in</a>
     </div>
-    <button class="nav-toggle" aria-label="Menu">☰</button>
+    <button class="nav-toggle" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
 </header>
 
 <!-- Signed-out landing page. Hidden for signed-in users (see the
      data-auth script in <head> and js/landing.js). -->
 <div class="lp" id="landing">
-  <section class="lp-hero wrap">
-    <div class="lp-hero-copy">
-      <h1>Run your season, not a dozen spreadsheets.</h1>
-      <p class="lp-lead">FRC Hub keeps grant deadlines, build-season pace, budget, and team assignments in one place, so mentors and students spend less time hunting and more time building.</p>
-      <div class="lp-cta-row">
-        <button type="button" class="lp-btn lp-btn-primary" data-auth-open="signup">Get started free <span aria-hidden="true">→</span></button>
-        <a href="grants.html" class="lp-btn lp-btn-ghost">Browse grants</a>
+  <section class="lp-hero" data-enter>
+    <div class="lp-arc" aria-hidden="true"><span class="lp-arc-line"></span></div>
+    <div class="wrap lp-hero-inner">
+      <p class="lp-tag" style="--d:0"><span class="lp-tag-dot"></span>Free for FIRST Robotics teams</p>
+      <h1 style="--d:1">Find the money. <span class="lp-h1-soft">Run the season.</span></h1>
+      <p class="lp-lead" style="--d:2">Hand-checked grants, your season plan, budget and team assignments, in one place for mentors and students.</p>
+      <div class="lp-cta-row" style="--d:3">
+        <button type="button" class="btn btn-light" data-auth-open="signup">Create a free team</button>
+        <a href="grants.html" class="btn btn-outline">Browse grants</a>
       </div>
-      <ul class="lp-hero-stats">
+
+      <div class="lp-card">
+        <svg class="lp-card-wire" aria-hidden="true"><rect x="1" y="1" width="100%" height="100%" rx="17" pathLength="1"/></svg>
+        <form class="lp-search" action="grants.html" method="get" role="search">
+          <svg class="lp-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="visually-hidden" for="lp-search-input">Search grants</label>
+          <input id="lp-search-input" name="q" type="search" placeholder="Search grants, e.g. rookie or Michigan" autocomplete="off">
+          <button type="submit" class="lp-search-go" aria-label="Find grants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+        <div class="lp-card-head"><span>Closing next</span><a href="grants.html">All grants</a></div>
+        <div class="lp-list" id="lp-grants-preview">
+          <div class="lp-row is-loading"><span class="status-dot tone-closed"></span><span class="lp-row-name">Reading live deadlines…</span></div>
+        </div>
+      </div>
+
+      <ul class="lp-stats" style="--d:5">
         <li><strong id="lp-stat-grants">125+</strong><span>grants tracked</span></li>
         <li><strong id="lp-stat-scholarships">80+</strong><span>scholarships</span></li>
         <li><strong id="lp-stat-kickoff">—</strong><span id="lp-stat-kickoff-label">days to Kickoff</span></li>
       </ul>
     </div>
-
-    <div class="lp-stack" aria-hidden="true">
-      <div class="lp-card lp-card-back">
-        <div class="lp-card-head"><span class="eyebrow">Budget</span><span class="dash-arrow">→</span></div>
-        <div class="dash-headline">$8,400</div>
-        <p class="dash-sub">of $12,000 raised</p>
-        <div class="lp-bar"><span style="width:70%"></span></div>
-      </div>
-      <div class="lp-card lp-card-mid">
-        <div class="lp-card-head"><span class="eyebrow">Season Tracker</span><span class="dash-arrow">→</span></div>
-        <div class="dash-headline">3 days ahead</div>
-        <p class="dash-sub">9 of 24 milestones done</p>
-      </div>
-      <div class="lp-card lp-card-front">
-        <div class="lp-card-head"><span class="eyebrow">Grants closing soon</span><span class="dash-arrow">→</span></div>
-        <div class="dash-mini-list lp-mini-list" id="lp-grants-preview">
-          <div class="dash-mini-row"><span class="dash-mini-label">Loading live deadlines…</span></div>
-        </div>
-      </div>
-      <span class="lp-stack-caption">Live from the grant finder</span>
-    </div>
   </section>
 
-  <section class="lp-section wrap lp-split">
-    <div>
-      <h2>Tools for the way FRC teams actually work</h2>
-      <p class="lp-body">Every team reinvents the same things each fall: a grant spreadsheet, a build calendar, a budget nobody updates. FRC Hub is a community-maintained toolkit that does those jobs once, well, and for free.</p>
+  <section class="lp-tape wrap" aria-labelledby="lp-tape-title">
+    <h2 class="lp-tape-title" id="lp-tape-title">Grantors listed include</h2>
+    <div class="lp-marquee">
+      <div class="lp-marquee-track" id="lp-marquee-track" tabindex="0" role="list" aria-label="Grantor names, scroll sideways"></div>
     </div>
-    <ol class="lp-features">
-      <li><span class="lp-num">01</span><div><strong>Grant &amp; scholarship finder</strong><p>Filter by deadline, 501(c)(3) needs, and school programs. Save the ones that fit.</p></div></li>
-      <li><span class="lp-num">02</span><div><strong>Season tracker</strong><p>A sample plan from Kickoff to week 1 that tells you if you're ahead or behind.</p></div></li>
-      <li><span class="lp-num">03</span><div><strong>Budget &amp; fundraising</strong><p>Track what you've raised against what the robot, travel, and registration cost.</p></div></li>
-      <li><span class="lp-num">04</span><div><strong>Team workspace</strong><p>Invite mentors and students, hand out assignments, and keep a build log.</p></div></li>
-    </ol>
+    <p class="lp-marquee-more" id="lp-marquee-more">…and many more grants and scholarships.</p>
   </section>
 
-  <section class="lp-section lp-soft">
-    <div class="wrap">
-      <div class="lp-center">
-        <h2>From kickoff to competition</h2>
-        <p class="lp-body">Set up once in the off-season and it carries you through build.</p>
-      </div>
-      <ol class="lp-steps">
-        <li class="lp-step"><span class="lp-step-num">1</span><h3>Make an account</h3><p>Sign in with Google or email. Free, no credit card, no trial.</p></li>
-        <li class="lp-step"><span class="lp-step-num">2</span><h3>Bring your team</h3><p>Add your team number and invite mentors and students by email.</p></li>
-        <li class="lp-step"><span class="lp-step-num">3</span><h3>Run the season</h3><p>Check off milestones, chase grants before they close, and log every build day.</p></li>
-      </ol>
+  <section class="lp-section wrap lp-directory-wrap">
+    <div class="lp-directory-copy">
+      <h2>Everything the season needs, in one place</h2>
+      <p class="lp-body">Every team rebuilds the same things each fall: a grant spreadsheet, a build calendar, a budget nobody updates. FRC Hub does those jobs once, for free, and keeps mentors and students looking at the same deadlines.</p>
     </div>
+    <nav class="directory" aria-label="FRC Hub tools">
+      <a href="grants.html" class="directory-row"><span class="directory-name">Grant &amp; scholarship finder</span><span class="directory-desc">Filter by deadline, 501(c)(3) needs and school programs. Save the ones that fit.</span><span class="directory-arrow" aria-hidden="true">→</span></a>
+      <a href="season.html" class="directory-row"><span class="directory-name">Season tracker</span><span class="directory-desc">A plan from Kickoff to week 1 that tells you if you're ahead or behind.</span><span class="directory-arrow" aria-hidden="true">→</span></a>
+      <a href="budget.html" class="directory-row"><span class="directory-name">Budget &amp; fundraising</span><span class="directory-desc">What you've raised against what the robot, travel and registration cost.</span><span class="directory-arrow" aria-hidden="true">→</span></a>
+      <a href="assignments.html" class="directory-row"><span class="directory-name">Assignments by subteam</span><span class="directory-desc">Daily tasks for build, programming or outreach, checked off person by person.</span><span class="directory-arrow" aria-hidden="true">→</span></a>
+      <a href="team.html" class="directory-row"><span class="directory-name">Team workspace &amp; build log</span><span class="directory-desc">Invite mentors and students, and record what got done each meeting.</span><span class="directory-arrow" aria-hidden="true">→</span></a>
+      <a href="forum.html" class="directory-row"><span class="directory-name">District forum</span><span class="directory-desc">Ask other teams about sponsors, parts and travel.</span><span class="directory-arrow" aria-hidden="true">→</span></a>
+    </nav>
   </section>
 
-  <section class="lp-section wrap">
-    <div class="lp-center">
-      <h2>A dashboard the whole team will actually open</h2>
-      <p class="lp-body">Mentors see the big picture. Students see what's theirs today. Everyone sees the same deadlines.</p>
-      <div class="lp-cta-row lp-cta-center">
-        <button type="button" class="lp-btn lp-btn-primary" data-auth-open="signup">Create your team</button>
-        <a href="season.html" class="lp-btn lp-btn-ghost">Try the season tracker</a>
+  <section class="lp-section lp-procedure-band">
+    <div class="wrap lp-procedure-wrap">
+      <h2>From kickoff to competition in three steps</h2>
+      <div class="lp-procedure">
+        <ol class="procedure">
+          <li><span class="procedure-num">1</span><div><h3>Make an account</h3><p>Sign in with Google or email. Free, no credit card, no trial.</p></div></li>
+          <li><span class="procedure-num">2</span><div><h3>Bring your team</h3><p>Add your team number and invite mentors and students by email.</p></div></li>
+          <li><span class="procedure-num">3</span><div><h3>Run the season</h3><p>Check off milestones, chase grants before they close, and log every build day.</p></div></li>
+        </ol>
       </div>
     </div>
-    <div class="lp-benefits">
-      <a href="assignments.html" class="lp-benefit">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-        <h3>Assignments by subteam</h3>
-        <p>Daily tasks for build, programming, or outreach, and a check-off for each person.</p>
-      </a>
-      <a href="season.html" class="lp-benefit">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-        <h3>A build log that sticks</h3>
-        <p>Record what got done each meeting. Your future self and your awards submission will thank you.</p>
-      </a>
-      <a href="budget.html" class="lp-benefit">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-        <h3>One shared budget</h3>
-        <p>See the gap between costs and funding, with matching grants suggested right beside it.</p>
-      </a>
-    </div>
-  </section>
-
-  <section class="lp-section lp-funders">
-    <div class="wrap lp-center">
-      <h2>Find the money before the deadline finds you</h2>
-      <p class="lp-body">Every grant is checked by hand and dated, so you know how fresh it is.</p>
-    </div>
-    <div class="lp-marquee" aria-hidden="true">
-      <div class="lp-marquee-track" id="lp-marquee-track"></div>
-    </div>
-    <p class="lp-marquee-more wrap" id="lp-marquee-more">…and many more grants and scholarships.</p>
   </section>
 
   <section class="lp-section wrap lp-faq-wrap">
-    <div>
-      <h2>Questions teams ask first</h2>
-    </div>
+    <h2>Questions teams ask first</h2>
     <div class="lp-faq">
       <details>
         <summary>Is it really free?</summary>
-        <p>Yes. FRC Hub is a community project with no paid tier. You can browse grants and scholarships without an account; signing in adds saving, sync, and team features.</p>
+        <p>Yes. FRC Hub is a community project with no paid tier. You can browse grants and scholarships without an account; signing in adds saving, sync and team features.</p>
       </details>
       <details>
         <summary>Is this run by FIRST?</summary>
@@ -189,13 +153,14 @@
     </div>
   </section>
 
-  <section class="lp-closing wrap">
-    <div class="lp-closing-inner">
+  <section class="lp-closing">
+    <div class="lp-arc lp-arc-closing" aria-hidden="true"><span class="lp-arc-line"></span></div>
+    <div class="wrap lp-closing-inner">
       <h2 id="lp-closing-title">Build season is coming. Get ahead of it.</h2>
       <p>Set up your team in a few minutes and walk into Kickoff with a plan.</p>
-      <div class="lp-cta-row lp-cta-center">
-        <button type="button" class="lp-btn lp-btn-light" data-auth-open="signup">Get started free</button>
-        <a href="grants.html" class="lp-btn lp-btn-outline-light">Browse grants</a>
+      <div class="lp-cta-row">
+        <button type="button" class="btn btn-light" data-auth-open="signup">Create your team</button>
+        <a href="grants.html" class="btn btn-outline">Browse grants</a>
       </div>
     </div>
   </section>

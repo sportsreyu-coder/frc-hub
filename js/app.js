@@ -93,10 +93,6 @@
     return node;
   }
 
-  function pillClass(g) {
-    return GrantStatus.describe(g);
-  }
-
   function fetchJSON(path) {
     return fetch(path).then(function (r) {
       if (!r.ok) throw new Error("Failed to load " + path);
@@ -134,7 +130,7 @@
       return;
     }
     openWithDates.slice(0, 4).forEach(function (g) {
-      var p = pillClass(g);
+      var sig = GrantStatus.signal(g);
       var sub = g.notes || (g.tags.indexOf("no-geo-restrictions") !== -1 ? "No location restrictions" : "See grantor site for criteria");
       datesTable.appendChild(el("div", { class: "dates-row" }, [
         el("span", { class: "dcode" }, [GrantStatus.formatDeadline(GrantStatus.parseDate(g.closeDate))]),
@@ -142,7 +138,7 @@
           el("span", { class: "dname" }, [g.name]),
           el("span", { class: "dsub" }, [sub]),
         ]),
-        el("span", { class: "pill " + p.cls }, [p.label]),
+        el("span", { class: "sign-chip tone-" + sig.tone }, [el("b", {}, [sig.word]), " " + sig.label]),
       ]));
     });
   }
@@ -352,8 +348,15 @@
     return wrap;
   }
 
+  function signBand(g) {
+    var sig = GrantStatus.signal(g);
+    return el("div", { class: "sign-band tone-" + sig.tone }, [
+      el("span", { class: "sign-word" }, [sig.word]),
+      el("span", { class: "sign-detail" }, [sig.label]),
+    ]);
+  }
+
   function grantCard(g) {
-    var p = pillClass(g);
     var visibleTags = TAG_ORDER.filter(function (t) {
       return t === "no-school-programs" ? g.schoolProgram === "no" : g.tags.indexOf(t) !== -1;
     });
@@ -384,12 +387,12 @@
     });
 
     return el("article", { class: "grant-card" + (boosted.length ? " is-boosted" : "") }, [
+      signBand(g),
       badge,
       saveBtn,
       moreMenu(g),
       el("div", { class: "gc-top" }, [
         el("h2", { class: "gc-name" }, [g.name]),
-        el("span", { class: "pill " + p.cls }, [p.label]),
       ]),
       completedPill,
       el("div", { class: "gc-dates" }, [datesLine(g)]),
@@ -402,7 +405,7 @@
         g.employeeConnection === "yes" ? el("span", { class: "gc-meta" }, ["Employee/mentor tie noted"]) : null,
         el("a", { class: "gc-link", href: g.link || "#", target: "_blank", rel: "noopener" }, [g.link ? "View & apply →" : "No link yet"]),
       ]),
-      verifiedText ? el("div", { class: "gc-verified" }, [verifiedText]) : null,
+      verifiedText ? el("div", { class: "gc-verified age-" + (GrantStatus.verifiedAge(g.lastVerified) || "aging") }, [verifiedText]) : null,
       approvedCriteria(g),
       pipelineControl(g),
     ]);
