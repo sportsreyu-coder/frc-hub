@@ -1,10 +1,15 @@
 :root {
   /* Quiet daylight: cool paper ground, white surfaces, near-black ink. */
-  --bg: #f6f7f9;
-  --bg-card: #ffffff;
-  --bg-soft: #eff1f4;
-  --border: #e3e6eb;
-  --border-strong: #c9ced6;
+  /* Light glass: frosted white panes over a pale, blue-lit ground. */
+  --bg: #eef1f7;
+  --bg-card: rgba(255, 255, 255, 0.62);
+  --bg-soft: rgba(15, 23, 42, 0.045);
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --glass-strong: rgba(255, 255, 255, 0.84);
+  --glass-edge: rgba(255, 255, 255, 0.9);
+  --spot: rgba(59, 108, 255, 0.08);
+  --on-ink: #ffffff;
   --ink: #0b0c0f;
   --text: #0b0c0f;
   --text-dim: #474d58;
@@ -36,12 +41,12 @@
   --amber: #8a5a00;
   --amber-bg: #fdf4e2;
   --star: #e3a008;
-  --gray-bg: #eff1f4;
+  --gray-bg: rgba(15, 23, 42, 0.05);
   --gray-fg: #5f6774;
   --red-bg: #fdecea;
   --red-border: #f4b7b1;
   --red-fg: #b42318;
-  --header-bg: rgba(246, 247, 249, 0.78);
+  --header-bg: rgba(238, 241, 247, 0.62);
   --font-display: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: var(--font-display);
   --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -56,11 +61,16 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #0a0b0f;
-  --bg-card: #111318;
-  --bg-soft: #171a20;
-  --border: #22262e;
-  --border-strong: #353b46;
+  /* Night glass: the hero's night and horizon, carried across every page. */
+  --bg: #05070d;
+  --bg-card: rgba(255, 255, 255, 0.045);
+  --bg-soft: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --glass-strong: rgba(13, 17, 29, 0.8);
+  --glass-edge: rgba(255, 255, 255, 0.1);
+  --spot: rgba(140, 170, 255, 0.1);
+  --on-ink: #05070d;
   --ink: #f3f4f6;
   --text: #f3f4f6;
   --text-dim: #b6bcc6;
@@ -80,12 +90,12 @@
   --green-bg: rgba(95, 214, 141, 0.12);
   --amber: #f5c451;
   --amber-bg: rgba(245, 196, 81, 0.12);
-  --gray-bg: #171a20;
+  --gray-bg: rgba(255, 255, 255, 0.07);
   --gray-fg: #939aa6;
   --red-bg: rgba(255, 138, 128, 0.12);
   --red-border: #6b2a25;
   --red-fg: #ff8a80;
-  --header-bg: rgba(10, 11, 15, 0.72);
+  --header-bg: rgba(5, 7, 13, 0.5);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -18px rgba(0, 0, 0, 0.8);
   color-scheme: dark;
 }
@@ -2973,7 +2983,7 @@ main.site-main {
   padding: 13px 18px;
   border-radius: 10px;
   background: var(--text);
-  color: var(--bg-card);
+  color: var(--on-ink);
   font-size: 0.85rem;
   box-shadow: 0 4px 20px rgba(0,0,0,0.3);
   z-index: 500;
@@ -4096,7 +4106,7 @@ html:not([data-auth="in"]) #dashboard-view { display: none; }
   transition: transform 200ms var(--ease-out), background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 .directory-row:hover { color: var(--text); }
-.directory-row:hover .directory-arrow { background: var(--ink); color: var(--bg-card); border-color: var(--ink); transform: translateX(3px); }
+.directory-row:hover .directory-arrow { background: var(--ink); color: var(--on-ink); border-color: var(--ink); transform: translateX(3px); }
 
 /* Three steps. */
 .lp-procedure-band { margin-top: 140px; padding: 112px 0; background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
@@ -4231,8 +4241,8 @@ a { text-underline-offset: 0.2em; }
 .brand-mark { width: 26px; height: 26px; }
 .brand-mark-bg { fill: var(--ink); }
 .brand:hover .brand-mark-bg { fill: var(--accent); }
-.brand-mark polygon { stroke: var(--bg-card); }
-.brand-mark polygon:last-child { fill: var(--bg-card); }
+.brand-mark polygon { stroke: var(--on-ink); }
+.brand-mark polygon:last-child { fill: var(--on-ink); }
 .brand-name { font-size: 16.5px; font-weight: 600; letter-spacing: -0.03em; }
 
 .main-nav { gap: 2px; }
@@ -4285,17 +4295,17 @@ a { text-underline-offset: 0.2em; }
   background: var(--ink);
   border: 1px solid var(--ink);
   border-radius: 999px;
-  color: var(--bg-card) !important;
+  color: var(--on-ink) !important;
   font-weight: 500;
   font-size: 13.5px;
   padding: 7px 15px;
   transition: opacity 150ms ease, transform 160ms var(--ease-out);
 }
 button.nav-cta { background: var(--ink); }
-.nav-cta:hover { opacity: 0.86; color: var(--bg-card) !important; border-color: var(--ink); }
+.nav-cta:hover { opacity: 0.86; color: var(--on-ink) !important; border-color: var(--ink); }
 .nav-cta:active { transform: scale(0.97); }
 
-.account-avatar-btn { background: var(--ink); color: var(--bg-card); }
+.account-avatar-btn { background: var(--ink); color: var(--on-ink); }
 .account-dropdown { border: 1px solid var(--border); border-radius: var(--radius); }
 .account-dropdown-action { border-radius: 999px; }
 .nav-toggle { border: 1px solid var(--border); border-radius: 50%; color: var(--text); }
@@ -4363,7 +4373,7 @@ body.over-night .nav-cta { background: #fff; border-color: #fff; color: var(--ni
 .reset-btn:active, .filters-toggle-btn:active, .danger-btn:active, .show-more-btn:active,
 .settings-save-btn:active, .add-team-btn:active { transform: scale(0.97); }
 
-.submit-btn, .submit-btn-sm, .settings-save-btn { background: var(--ink); color: var(--bg-card); border: 1px solid var(--ink); }
+.submit-btn, .submit-btn-sm, .settings-save-btn { background: var(--ink); color: var(--on-ink); border: 1px solid var(--ink); }
 .submit-btn:hover, .submit-btn-sm:hover, .settings-save-btn:hover { background: var(--ink); opacity: 0.86; }
 .submit-btn-ghost, .hero-secondary-btn, .reset-btn, .filters-toggle-btn, .show-more-btn {
   border: 1px solid var(--border-strong);
@@ -4372,7 +4382,7 @@ body.over-night .nav-cta { background: #fff; border-color: #fff; color: var(--ni
 }
 .submit-btn-ghost:hover, .hero-secondary-btn:hover, .reset-btn:hover,
 .filters-toggle-btn:hover, .show-more-btn:hover { border-color: var(--text-faint); color: var(--text); background: var(--bg-card); }
-.filters-toggle-btn[aria-expanded="true"] { background: var(--ink); color: var(--bg-card); border-color: var(--ink); }
+.filters-toggle-btn[aria-expanded="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
 
 .btn {
   display: inline-flex;
@@ -4390,8 +4400,8 @@ body.over-night .nav-cta { background: #fff; border-color: #fff; color: var(--ni
   text-decoration: none;
   white-space: nowrap;
 }
-.btn-primary { background: var(--ink); color: var(--bg-card); }
-.btn-primary:hover { opacity: 0.86; color: var(--bg-card); }
+.btn-primary { background: var(--ink); color: var(--on-ink); }
+.btn-primary:hover { opacity: 0.86; color: var(--on-ink); }
 .btn-quiet { border-color: var(--border-strong); color: var(--text); background: var(--bg-card); }
 .btn-quiet:hover { border-color: var(--text-faint); color: var(--text); }
 .btn-light { background: #fff; color: var(--night); }
@@ -4404,7 +4414,7 @@ body.over-night .nav-cta { background: #fff; border-color: #fff; color: var(--ni
 
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
 select, textarea { border-radius: var(--radius-sm); caret-color: var(--accent); }
-.search-row input, .sort-row select, #search-input { border: 1px solid var(--border-strong); background-color: var(--bg-card); }
+.search-row input, .sort-row select, #search-input { border: 1px solid var(--border-strong); background-color: var(--on-ink); }
 .search-row input:focus, .sort-row select:focus, #search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); }
 
@@ -4627,7 +4637,7 @@ body > main, body > .lp, body > section, body > div:not(.modal-overlay) { width:
 
 /* Finish-review fixes */
 .nav-cta { display: inline-flex; align-items: center; justify-content: center; }
-.view-tab.active, .subnav-tab.active { background: var(--ink); border-color: var(--ink); color: var(--bg-card); }
+.view-tab.active, .subnav-tab.active { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
 .view-tab:not(.active):hover, .subnav-tab:not(.active):hover { border-color: var(--border-strong); color: var(--text); }
 .pace-eyebrow { display: none; }
 .stat-card .label { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 13px; color: var(--text-dim); }
@@ -4638,3 +4648,112 @@ body > main, body > .lp, body > section, body > div:not(.modal-overlay) { width:
 .simple-card .badge, .team-badge, .team-tag { text-transform: none; letter-spacing: 0; }
 .dates-row .dcode, .cal-dow { text-transform: none; letter-spacing: 0; }
 .cal-dow { font-weight: 500; font-size: 12px; }
+
+/* ==========================================================================
+   Liquid glass
+   One lit ground behind every page; surfaces are frosted panes over it.
+   Night glass is the default theme; light glass is the alternative.
+   ========================================================================== */
+
+html { background: var(--bg); }
+html body { background: transparent; overflow-x: clip; }
+
+/* Ambient light: two soft blue pools that drift toward the pointer. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -12vmax;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(38vmax 28vmax at 18% 6%, rgba(59, 108, 255, 0.2), transparent 70%),
+    radial-gradient(44vmax 32vmax at 88% 96%, rgba(59, 108, 255, 0.15), transparent 70%),
+    radial-gradient(26vmax 20vmax at 74% 16%, rgba(56, 189, 248, 0.07), transparent 70%),
+    radial-gradient(90vmax 18vmax at 50% 112%, rgba(59, 108, 255, 0.16), transparent 70%);
+  transform: translate3d(var(--amb-x, 0px), var(--amb-y, 0px), 0);
+  transition: transform 1400ms var(--ease-out);
+}
+
+/* Night bands open onto the same ground in night glass. */
+:root[data-theme="dark"] .lp-hero,
+:root[data-theme="dark"] .lp-closing { background: transparent; }
+:root[data-theme="dark"] body:has(#landing) .site-footer { background: transparent; }
+
+/* Panes */
+.grant-card, .dash-card, .stat-card, .dates-table, .simple-card, .account-card,
+.settings-panel-card, .thread-row, .post-card, .milestone-row, .lp-procedure-band,
+.empty-state, .pace-box, .search-row input, .sort-row select, #search-input {
+  box-shadow: inset 0 1px 0 var(--glass-edge);
+}
+.dash-card, .stat-card, .account-card, .settings-panel-card, .simple-card, .lp-procedure-band, .dates-table {
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+.lp-procedure-band { border-radius: 0; }
+
+/* Floating glass: menus, popovers and dialogs stay readable over anything. */
+.nav-dropdown-menu::before, .account-dropdown, .gc-menu, .assign-popover,
+.main-nav.open, .cal-modal, .ms-panel, .modal, .am-card {
+  background-color: var(--glass-strong) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.6);
+  backdrop-filter: blur(26px) saturate(1.6);
+  border: 1px solid var(--border);
+}
+.am-main { background: transparent; }
+.cal-modal-overlay, .ms-panel-overlay, .modal-overlay, .am-overlay { background: rgba(3, 5, 10, 0.45); }
+select option { background: var(--bg); color: var(--text); }
+
+/* Pointer light: panes catch a soft glow where the pointer is. */
+@media (hover: hover) and (pointer: fine) {
+  .grant-card, .dash-card, .simple-card, .stat-card, .thread-row, .account-card,
+  .milestone-row, .directory-row, .lp-card, .procedure li, .lp-faq details {
+    background-image: radial-gradient(340px circle at var(--mx, -500px) var(--my, -500px), var(--spot), transparent 70%);
+  }
+  .btn-primary:hover, .btn-light:hover, .nav-cta:hover, .submit-btn:hover {
+    box-shadow: 0 0 0 4px rgba(59, 108, 255, 0.16), 0 10px 30px -10px rgba(59, 108, 255, 0.7);
+  }
+  .lp-row:hover .lp-row-name { transform: translateX(3px); }
+  .lp-row-name { transition: transform 200ms var(--ease-out); }
+}
+
+/* The hero horizon leans gently with the pointer. */
+.lp-arc-line { transform: translate3d(calc(var(--amb-x, 0px) * -0.8), 0, 0); transition: transform 1400ms var(--ease-out); }
+
+/* ---------- Signed-in homepage: its own night stage ---------- */
+
+#dashboard-view { position: relative; isolation: isolate; }
+#dashboard-view > .dash-arc {
+  top: var(--arc-y, 420px);
+  z-index: -1;
+  opacity: 0.85;
+}
+#dashboard-view .hero, #dashboard-view .dash-grid { position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #dashboard-view[data-enter] > .dash-arc { animation: lp-horizon 1800ms var(--ease-out) 100ms both; }
+  #dashboard-view[data-enter] .hero-grid > * { animation: lp-rise 900ms var(--ease-out) both; }
+  #dashboard-view[data-enter] .hero-grid > :nth-child(2) { animation-delay: 90ms; }
+  #dashboard-view[data-enter] .hero-grid > :nth-child(3) { animation-delay: 180ms; }
+  #dashboard-view[data-enter] .dash-card { animation: lp-rise 700ms var(--ease-out) both; animation-delay: 380ms; }
+  #dashboard-view[data-enter] .dash-card:nth-child(2) { animation-delay: 440ms; }
+  #dashboard-view[data-enter] .dash-card:nth-child(3) { animation-delay: 500ms; }
+  #dashboard-view[data-enter] .dash-card:nth-child(4) { animation-delay: 560ms; }
+  #dashboard-view[data-enter] .dash-card:nth-child(5) { animation-delay: 620ms; }
+  #dashboard-view[data-enter] .dash-card:nth-child(n+6) { animation-delay: 680ms; }
+
+  /* Every page head settles in once on load. */
+  .page-head > *, .category-bar > * { animation: lp-rise 800ms var(--ease-out) both; }
+  .page-head > :nth-child(2), .category-bar > :nth-child(2) { animation-delay: 80ms; }
+  .page-head > :nth-child(3), .category-bar > :nth-child(3) { animation-delay: 160ms; }
+  .page-head > :nth-child(n+4), .category-bar > :nth-child(n+4) { animation-delay: 230ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, .lp-arc-line { transition: none; }
+}
+/* In night glass the hero has no band edge: its light fades into the ground. */
+:root[data-theme="dark"] .lp-hero {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 110px), transparent);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - 110px), transparent);
+}
+/* Panes resting on the horizon need more frost to keep their text crisp. */
+:root[data-theme="dark"] #dashboard-view .dash-card { background-color: rgba(10, 13, 22, 0.55); }

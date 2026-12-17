@@ -67,6 +67,20 @@
     place();
   })();
 
+  // The signed-in homepage gets the same horizon, under its first row of cards.
+  (function placeDashArc() {
+    var view = document.getElementById("dashboard-view");
+    var grid = view && view.querySelector(".dash-grid");
+    if (!grid || !("ResizeObserver" in window)) return;
+    function place() {
+      if (!view.offsetHeight) return;
+      var y = grid.getBoundingClientRect().top - view.getBoundingClientRect().top + 120;
+      view.style.setProperty("--arc-y", Math.round(y) + "px");
+    }
+    new ResizeObserver(place).observe(view);
+    place();
+  })();
+
   // ---- Kickoff countdown (first Saturday of January, same rule as season-core.js) ----
 
   function firstSaturdayOfJanuary(year) {
