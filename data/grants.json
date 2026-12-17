@@ -1031,7 +1031,7 @@
       "no-geo-restrictions",
       "school-or-501c3"
     ],
-    "lastVerified": "2026-11-14",
+    "lastVerified": "2026-12-06",
     "schoolProgram": "unsure"
   },
   {
@@ -1292,12 +1292,12 @@
     "employeeConnection": "unsure",
     "geoRestricted": "unsure",
     "require501c3": "required",
-    "notes": "2027 cycle expected to open late November 2026; close date not yet published (2026 deadline was Jan 22, 2026; estimate only). Focus: technology and engineering education and first responder programs. FAQ: employee engagement NOT required to apply but may weigh in funding; applicant must be 501(c)(3) (a secondary source says school districts also eligible); eligibility quiz first.",
+    "notes": "2027 cycle not yet open as of Dec 6, 2026 (Dec 8-10 info calls reported by secondary sources only); close date not yet published (2026 deadline was Jan 22, 2026; estimate only). Focus: technology and engineering education and first responder programs. FAQ: employee engagement NOT required to apply but may weigh in funding; applicant must be 501(c)(3) (a secondary source says school districts also eligible); eligibility quiz first.",
     "tags": [
       "501c3-required",
       "corporate-employee"
     ],
-    "lastVerified": "2026-11-14",
+    "lastVerified": "2026-12-06",
     "schoolProgram": "unsure"
   },
   {
@@ -1780,16 +1780,16 @@
     "link": "https://www.samsung.com/us/solvefortomorrow/",
     "status": "open",
     "openDate": "September 30, 2026",
-    "closeDate": "November 23, 2026",
+    "closeDate": "December 7, 2026",
     "employeeConnection": "unsure",
     "geoRestricted": "unsure",
     "require501c3": "not-required",
-    "notes": "2026-27 competition: applications Sep 30 to Nov 23, 2026. A STEM challenge, not a grant application: public school students in grades 6-12 enter with a teacher (21+) employed by the school, and prizes go to the school. Schools must be at least 50% publicly funded.",
+    "notes": "2026-27 competition: applications opened Sep 30, 2026; deadline extended to Mon Dec 7, 2026 (originally Nov 23). A STEM challenge, not a grant application: public school students in grades 6-12 enter with a teacher (21+) employed by the school, and prizes go to the school. Schools must be at least 50% publicly funded.",
     "tags": [
       "currently-open",
       "no-501c3-required"
     ],
-    "lastVerified": "2026-11-16",
+    "lastVerified": "2026-12-06",
     "schoolProgram": "yes"
   },
   {
@@ -1883,7 +1883,7 @@
   },
   {
     "id": "society-for-science",
-    "name": "Society for Science",
+    "name": "Society for Science STEM Action Grants",
     "link": "https://www.societyforscience.org/outreach-and-equity/stem-action-grants/",
     "status": "closed",
     "openDate": "December 1, 2026",
@@ -1891,7 +1891,7 @@
     "employeeConnection": "no",
     "geoRestricted": "no",
     "require501c3": "required",
-    "notes": "STEM Action Grants 2027 cycle: opens December 2026, deadline noon ET Feb 12, 2027; notification spring, funding May 2027. Page describes nonprofits led by social entrepreneurs; schools not explicitly addressed and 501(c)(3) not explicitly stated; confirm with grants@societyforscience.org.",
+    "notes": "STEM Action Grants 2027 cycle: opens December 2026, deadline noon ET Feb 12, 2027; notification spring, funding May 2027. Page describes nonprofits led by social entrepreneurs; schools not explicitly addressed and 501(c)(3) not explicitly stated; confirm with grants@societyforscience.org. Separate program: Society for Science STEM Research Grants (teacher-led, student-research equipment) is listed as its own entry.",
     "tags": [
       "501c3-required",
       "demographics",
@@ -1899,6 +1899,24 @@
     ],
     "lastVerified": "2026-11-14",
     "schoolProgram": "unsure"
+  },
+  {
+    "id": "society-for-science-research-grants",
+    "name": "Society for Science STEM Research Grants",
+    "link": "https://srg.societyforscience.org",
+    "status": "open",
+    "openDate": "",
+    "closeDate": "December 6, 2026",
+    "employeeConnection": "no",
+    "geoRestricted": "unsure",
+    "require501c3": "not-required",
+    "notes": "Up to $5,000 for equipment supporting independent student research (not robot/team equipment). Full-time grades 6-12 teachers apply at srg.societyforscience.org; deadline Sun Dec 6, 2026 at 11:59 PM ET, and applications must be submitted as FINAL.",
+    "tags": [
+      "currently-open",
+      "no-501c3-required"
+    ],
+    "lastVerified": "2026-12-06",
+    "schoolProgram": "yes"
   },
   {
     "id": "sony",
