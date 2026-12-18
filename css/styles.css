@@ -4918,3 +4918,20 @@ html body > div.cursor-light {
 }
 html body > div.cursor-light.is-on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .cursor-light { display: none; } }
+
+/* Scholarships page: a size up across the board. */
+#scholarships-grid .simple-card .title-link { font-size: 23px; line-height: 1.2; }
+#scholarships-grid .simple-card p { font-size: 15.5px; line-height: 1.55; }
+#scholarships-grid .scholarship-provider { font-size: 15.5px; }
+#scholarships-grid .scholarship-meta { font-size: 15px !important; }
+#scholarships-grid .simple-card .badge { font-size: 13px; padding: 4px 11px; }
+#scholarships-grid .gc-verified { font-size: 14px; }
+body:has(#scholarships-grid) .page-head p { font-size: 17.5px; line-height: 1.55; }
+body:has(#scholarships-grid) .featured-card p { font-size: 16.5px !important; line-height: 1.6; }
+body:has(#scholarships-grid) .featured-card .eyebrow { font-size: 14px; }
+body:has(#scholarships-grid) .featured-card h2 { font-size: 30px !important; }
+body:has(#scholarships-grid) .site-main section h2[style*="font-size:22px"] { font-size: 26px !important; }
+body:has(#scholarships-grid) .site-main section p[style*="font-size:14px"] { font-size: 15.5px !important; line-height: 1.55; }
+body:has(#scholarships-grid) .chip { font-size: 15px; }
+body:has(#scholarships-grid) #scholarships-search { font-size: 16px; }
+body:has(#scholarships-grid) .results-count { font-size: 14px; }
