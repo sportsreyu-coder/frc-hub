@@ -290,7 +290,7 @@ Hover lifts are gated to `(hover: hover) and (pointer: fine)`. Dropdowns open 16
 This section supersedes everything above where they conflict.
 
 - **Dark only.** Every page ships `<html data-theme="dark">`; there is no theme toggle and `js/theme.js` is gone. The light tokens in `:root` are unused leftovers.
-- **Type.** Display (headings, card names, big numbers, the wordmark) is Instrument Serif at 400, tracking about -0.012em, with the hero's second line in italic. All other text is Geist Mono, the face of the "Closes …" date lines. `font-synthesis-weight: none` stops faux-bold serif.
+- **Type.** The site's original set: Newsreader at 400 for display (headings, card names, big numbers; the hero's second line in italic), Hanken Grotesk for all other text, IBM Plex Mono for codes and counters. Date lines ("Closes Jan 17, 2027") are Inter. `font-synthesis-weight: none` stops faux-bold.
 - **Sticky header** is clear at the top of the page and turns to frosted glass (`blur(20px) saturate(1.6)`, rgba(8,11,20,.58)) once `html.is-scrolled` is set by `js/fx.js` after 8px of scroll.
 - **Magnetic Sign in.** The header Sign in pill leans toward a nearby pointer (`--mag-x/--mag-y`, about a third of the offset) and springs back on leave.
 - **Tilt.** Grant, dashboard and simple cards tilt up to 3.5° toward the pointer, the landing hero card 5° (`--rx/--ry`). Fine pointers only, off under reduced motion.

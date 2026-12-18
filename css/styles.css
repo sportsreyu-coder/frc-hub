@@ -47,10 +47,10 @@
   --red-border: #f4b7b1;
   --red-fg: #b42318;
   --header-bg: rgba(238, 241, 247, 0.62);
-  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-display: "Newsreader", Georgia, serif;
   --font-serif: var(--font-display);
-  --font-sans: "Geist Mono", ui-monospace, "SFMono-Regular", monospace;
-  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
   --radius: 14px;
   --radius-sm: 10px;
   --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 12px 32px -18px rgba(16, 24, 40, 0.22);
@@ -4759,14 +4759,12 @@ select option { background: var(--bg); color: var(--text); }
 :root[data-theme="dark"] #dashboard-view .dash-card { background-color: rgba(10, 13, 22, 0.55); }
 
 /* ==========================================================================
-   Night only, serif display, interaction layer
-   Dark is the only theme. Display type is Instrument Serif; everything
-   else is set in Geist Mono, the face of the "Closes …" date lines.
+   Night only, interaction layer
+   Dark is the only theme. Type is the site's original set: Newsreader for
+   display, Hanken Grotesk for text, IBM Plex Mono for dates.
    ========================================================================== */
 
 html { font-synthesis-weight: none; }
-body { font-size: 15px; letter-spacing: -0.01em; }
-
 .hero h1, .category-bar h2, .page-head h1,
 .dash-headline, .stat-card .num, .featured-top .fname, .featured-deadline .fdate,
 .dates-row .dname, .gc-name, .empty-state .es-title, .legal-section h2,
@@ -4774,24 +4772,23 @@ body { font-size: 15px; letter-spacing: -0.01em; }
 .cal-header, .cal-month-label, .cal-modal-title, .ms-panel-title, .account-card h2,
 .role-choice-btn strong, .team-subhead, .team-header-name, .modal h2,
 .settings-panel-head h1, .am-side-body h2, .am-title,
-.lp h2, .lp-hero h1, .brand-name {
-  font-family: var(--font-display);
+.lp h2, .lp-hero h1 {
   font-weight: 400;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.02em;
 }
-.hero h1, .category-bar h2, .page-head h1 {
-  font-size: clamp(44px, 5.4vw, 74px);
-  line-height: 0.98;
-  letter-spacing: -0.018em;
-}
-.lp-hero h1 { font-size: clamp(50px, 7.4vw, 100px); line-height: 0.95; letter-spacing: -0.02em; }
-.lp h2 { font-size: clamp(36px, 4.4vw, 60px); line-height: 1; }
+.hero h1, .category-bar h2, .page-head h1, .lp h2, .lp-hero h1 { letter-spacing: -0.025em; }
+.lp-hero h1 { line-height: 1.02; }
 .lp-h1-soft { font-style: italic; }
-.gc-name { font-size: 26px; line-height: 1.08; }
-.simple-card .title-link { font-size: 22px; line-height: 1.15; }
-.dash-headline { font-size: clamp(30px, 3vw, 40px); }
-.stat-card .num { font-size: 42px; }
-.brand-name { font-size: 21px; letter-spacing: -0.01em; }
+.gc-name { font-size: 22px; }
+.lp h2.lp-tape-title { font-family: var(--font-sans); font-size: 13px; letter-spacing: 0; }
+
+/* Date lines ("Closes Jan 17, 2027") are set in Inter. */
+.gc-dates, .lp-row-date, .dash-mini-date, .hero-next-date {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: normal;
+  letter-spacing: 0;
+}
 
 /* Sticky header: clear at the top of the page, frosted glass once you scroll. */
 .site-header,
@@ -4895,7 +4892,6 @@ html.is-scrolled body.over-night .site-header {
 }
 .featured-card a.submit-btn-sm:hover { opacity: 0.86; background: var(--ink); }
 .featured-card a.submit-btn-sm:active { transform: scale(0.97); }
-.lp h2.lp-tape-title { font-family: var(--font-sans); font-size: 13px; letter-spacing: 0; }
 
 /* Mono runs wider: let these rows wrap on phones. */
 @media (max-width: 600px) {
