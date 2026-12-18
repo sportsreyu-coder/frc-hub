@@ -12,8 +12,21 @@
 
   if (fine) {
     var px = 0, py = 0, queued = false, target = null;
+    // Page-wide cursor light: a soft circle that follows the pointer over the
+    // whole page. Over a tilting card it steps aside and the card's own light
+    // (limited to the card) takes over.
+    var TILT_CARDS = ".lp-card, .grant-card, .dash-card, .simple-card";
+    var glow = document.createElement("div");
+    glow.className = "cursor-light";
+    glow.setAttribute("aria-hidden", "true");
+    function mountGlow() { if (document.body && !glow.parentNode) document.body.appendChild(glow); }
+    mountGlow();
+    document.addEventListener("DOMContentLoaded", mountGlow);
+    var overTilt = false;
     function frame() {
       queued = false;
+      glow.style.transform = "translate3d(" + px.toFixed(0) + "px," + py.toFixed(0) + "px,0)";
+      glow.classList.toggle("is-on", !overTilt);
       if (!reduce) {
         root.style.setProperty("--amb-x", ((px / window.innerWidth - 0.5) * 48).toFixed(1) + "px");
         root.style.setProperty("--amb-y", ((py / window.innerHeight - 0.5) * 32).toFixed(1) + "px");
@@ -26,11 +39,13 @@
     }
     document.addEventListener("pointermove", function (e) {
       px = e.clientX; py = e.clientY;
+      overTilt = !!(e.target && e.target.closest && e.target.closest(TILT_CARDS));
       var t = e.target && e.target.closest ? e.target.closest(PANES) : null;
       if (target && t !== target) { target.style.removeProperty("--mx"); target.style.removeProperty("--my"); }
       target = t;
       if (!queued) { queued = true; requestAnimationFrame(frame); }
     }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", function () { glow.classList.remove("is-on"); });
     document.addEventListener("pointerleave", function () {
       if (target) { target.style.removeProperty("--mx"); target.style.removeProperty("--my"); target = null; }
     });

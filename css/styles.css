@@ -4900,3 +4900,21 @@ html.is-scrolled body.over-night .site-header {
   .ms-meta-row { flex-wrap: wrap; row-gap: 8px; }
   .ms-meta-left { min-width: 0; }
 }
+
+/* Page-wide cursor light (js/fx.js). Sits above the ambient ground and
+   below the content; hidden over tilting cards, which light themselves. */
+html body > div.cursor-light {
+  position: fixed;
+  left: 0; top: 0;
+  width: 560px; height: 560px;
+  margin: -280px 0 0 -280px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(125, 157, 255, 0.26), rgba(110, 145, 255, 0.1) 38%, transparent 68%);
+  opacity: 0;
+  transition: opacity 260ms ease;
+  will-change: transform;
+}
+html body > div.cursor-light.is-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .cursor-light { display: none; } }
