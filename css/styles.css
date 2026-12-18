@@ -47,10 +47,10 @@
   --red-border: #f4b7b1;
   --red-fg: #b42318;
   --header-bg: rgba(238, 241, 247, 0.62);
-  --font-display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Newsreader", Georgia, serif;
   --font-serif: var(--font-display);
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
   --radius: 14px;
   --radius-sm: 10px;
   --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 12px 32px -18px rgba(16, 24, 40, 0.22);
@@ -4760,12 +4760,11 @@ select option { background: var(--bg); color: var(--text); }
 
 /* ==========================================================================
    Night only, interaction layer
-   Dark is the only theme. One plain face, Inter, for everything; dates
-   use tabular figures so they line up.
+   Dark is the only theme. Type is the site's original set: Newsreader for
+   display, Hanken Grotesk for text, IBM Plex Mono for dates.
    ========================================================================== */
 
 html { font-synthesis-weight: none; }
-body { font-feature-settings: "cv11"; }
 .hero h1, .category-bar h2, .page-head h1,
 .dash-headline, .stat-card .num, .featured-top .fname, .featured-deadline .fdate,
 .dates-row .dname, .gc-name, .empty-state .es-title, .legal-section h2,
@@ -4774,14 +4773,22 @@ body { font-feature-settings: "cv11"; }
 .role-choice-btn strong, .team-subhead, .team-header-name, .modal h2,
 .settings-panel-head h1, .am-side-body h2, .am-title,
 .lp h2, .lp-hero h1 {
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.02em;
 }
-.hero h1, .category-bar h2, .page-head h1, .lp h2, .lp-hero h1 { letter-spacing: -0.035em; }
-.gc-name { font-size: 20px; }
-.gc-dates, .lp-row-date, .dash-mini-date, .hero-next-date, .dates-row .dcode, .cal-daynum,
-.thread-meta, .post-meta, .gc-verified { font-variant-numeric: tabular-nums; letter-spacing: 0; }
-.lp h2.lp-tape-title { font-size: 13px; letter-spacing: 0; font-weight: 500; }
+.hero h1, .category-bar h2, .page-head h1, .lp h2, .lp-hero h1 { letter-spacing: -0.025em; }
+.lp-hero h1 { line-height: 1.02; }
+.lp-h1-soft { font-style: italic; }
+.gc-name { font-size: 22px; }
+.lp h2.lp-tape-title { font-family: var(--font-sans); font-size: 13px; letter-spacing: 0; }
+
+/* Date lines ("Closes Jan 17, 2027") are set in Inter. */
+.gc-dates, .lp-row-date, .dash-mini-date, .hero-next-date {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: normal;
+  letter-spacing: 0;
+}
 
 /* Sticky header: clear at the top of the page, frosted glass once you scroll. */
 .site-header,
