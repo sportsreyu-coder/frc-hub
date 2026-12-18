@@ -285,7 +285,20 @@ Landing entrance (runs once, only under `prefers-reduced-motion: no-preference`)
 
 Hover lifts are gated to `(hover: hover) and (pointer: fine)`. Dropdowns open 160ms from scale(0.97). FAQ plus rotates 45° in 220ms.
 
-## Liquid glass (current default)
+## Night only, serif display, interaction (current)
+
+This section supersedes everything above where they conflict.
+
+- **Dark only.** Every page ships `<html data-theme="dark">`; there is no theme toggle and `js/theme.js` is gone. The light tokens in `:root` are unused leftovers.
+- **Type.** Display (headings, card names, big numbers, the wordmark) is Instrument Serif at 400, tracking about -0.012em, with the hero's second line in italic. All other text is Geist Mono, the face of the "Closes …" date lines. `font-synthesis-weight: none` stops faux-bold serif.
+- **Sticky header** is clear at the top of the page and turns to frosted glass (`blur(20px) saturate(1.6)`, rgba(8,11,20,.58)) once `html.is-scrolled` is set by `js/fx.js` after 8px of scroll.
+- **Magnetic Sign in.** The header Sign in pill leans toward a nearby pointer (`--mag-x/--mag-y`, about a third of the offset) and springs back on leave.
+- **Tilt.** Grant, dashboard and simple cards tilt up to 3.5° toward the pointer, the landing hero card 5° (`--rx/--ry`). Fine pointers only, off under reduced motion.
+- **Scroll reveal.** Below the landing hero, headings, directory rows, steps, FAQ items and the closing band rise in once (`[data-reveal]`, 70ms stagger) and then hand back to their own hover transitions.
+- **Status eyebrow.** The grant-card status word is a liquid-glass pill tinted by its tone (green for open): translucent tint, top highlight, tone border and a soft glow.
+- **Featured panels** ("Start here") are ordinary glass cards with an ink pill button, not night panels with a horizon.
+
+## Liquid glass
 
 This section supersedes the light-first defaults described elsewhere in this document where they conflict.
 
