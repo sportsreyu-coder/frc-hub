@@ -5,12 +5,12 @@
 window.FRC_AVATAR_COLORS = [
   { value: "blue", hex: "#2e63c8" },
   { value: "red", hex: "#c8422e" },
-  { value: "orange", hex: "#d9791f" },
-  { value: "amber", hex: "#c99a1b" },
+  { value: "orange", hex: "#b45d10" },
+  { value: "amber", hex: "#8f6b0a" },
   { value: "green", hex: "#16815b" },
-  { value: "teal", hex: "#1f8fa3" },
+  { value: "teal", hex: "#187788" },
   { value: "purple", hex: "#6d4fc9" },
-  { value: "pink", hex: "#c8408f" },
+  { value: "pink", hex: "#bf3585" },
 ];
 
 window.FRC_AVATAR_COLOR_HEX = {};

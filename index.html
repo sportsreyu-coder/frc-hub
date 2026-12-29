@@ -8,232 +8,209 @@
 <meta name="description" content="Your FRC team's home base: season pace, grants closing soon, and everything else in one place.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=4">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=4">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FRC Hub">
 <meta property="og:title" content="FRC Hub — Your FRC team's home base">
 <meta property="og:description" content="Your FRC team's home base: season pace, grants closing soon, and everything else in one place.">
 <meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#070b09">
 <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="page-index">
 
+<a class="skip-link" href="#content">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
-    <a href="index.html" class="brand" aria-label="FRC Hub home">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="brand-mark-bg"/><polygon points="16,6.5 24.23,11.25 24.23,20.75 16,25.5 7.77,20.75 7.77,11.25" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><polygon points="16,12.4 19.12,14.2 19.12,17.8 16,19.6 12.88,17.8 12.88,14.2" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg><span class="brand-name">FRC Hub</span>
-    </a>
-    <nav class="main-nav" id="main-nav">
-      <div class="nav-dropdown-group" id="nav-dashboard-group">
-        <a href="index.html" class="nav-dropdown-trigger active" id="nav-dashboard-trigger" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg><span>Dashboard</span><svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
-        <div class="nav-dropdown-menu" id="nav-dashboard-menu">
-          <a href="season.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><span>Season Tracker</span></a>
-          <a href="budget.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg><span>Budget</span></a>
-          <a href="fundraising.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg><span>Fundraising</span></a>
-          <a href="assignments.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg><span>Assignments</span></a>
-          <a href="team.html" id="nav-team-link" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span>Team</span></a>
-        </div>
-      </div>
-      <div class="nav-dropdown-group" id="nav-grants-group">
-        <a href="grants.html" class="nav-dropdown-trigger" id="nav-grants-trigger" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg><span>Find grants</span><svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
-        <div class="nav-dropdown-menu" id="nav-grants-menu">
-          <a href="saved-grants.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg><span>Saved Grants</span></a>
-        </div>
-      </div>
-      <a href="scholarships.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg><span>Scholarships</span></a>
-      <a href="forum.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg><span>Forum</span></a>
-      <a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg><span>Resources</span></a>
-    </nav>
-    <div class="account-slot" id="account-slot">
-      <a href="account.html" class="nav-cta">Sign in</a>
+  <a href="index.html" class="brand" aria-label="FRC Hub home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" class="brand-mark-bg"/><polygon points="16,6.5 24.23,11.25 24.23,20.75 16,25.5 7.77,20.75 7.77,11.25" fill="none" class="brand-mark-nut" stroke-width="2.4" stroke-linejoin="round"/><polygon points="16,12.4 19.12,14.2 19.12,17.8 16,19.6 12.88,17.8 12.88,14.2" class="brand-mark-core"/></svg><span class="brand-name">FRC Hub</span></a>
+  <nav class="main-nav" id="main-nav" aria-label="Main">
+    <span class="nav-mark" aria-hidden="true"></span>
+    <div class="nav-set" role="group" aria-label="Season">
+      <a href="index.html" class="active" aria-current="page">Home</a>
+      <a href="season.html" data-top>Season tracker</a>
+      <a href="assignments.html">Assignments</a>
+      <a href="budget.html" data-top>Budget</a>
+      <a href="team.html" id="nav-team-link" hidden>Team</a>
     </div>
-    <button class="nav-toggle" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  </div>
+    <div class="nav-set" role="group" aria-label="Funding">
+      <a href="grants.html" data-top="Grants">Find grants</a>
+      <a href="saved-grants.html">Saved grants</a>
+      <a href="scholarships.html" data-top>Scholarships</a>
+      <a href="fundraising.html">Fundraising</a>
+    </div>
+    <div class="nav-set" role="group" aria-label="Community">
+      <a href="forum.html" data-top>Forum</a>
+      <a href="resources.html">Resources</a>
+      <a href="roadmap.html">Roadmap</a>
+    </div>
+  </nav>
+  <div class="account-slot" id="account-slot"><a href="account.html" class="nav-cta">Sign in</a></div>
+  <button type="button" class="nav-toggle" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
 </header>
 
-<!-- Signed-out landing page. Hidden for signed-in users (see the
+<div id="content"></div>
+<!-- Signed-out landing page. Hidden for signed-in visitors (see the
      data-auth script in <head> and js/landing.js). -->
 <div class="lp" id="landing">
-  <section class="lp-hero" data-enter>
-    <div class="lp-arc" aria-hidden="true"><span class="lp-arc-line"></span></div>
-    <div class="wrap lp-hero-inner">
-      <p class="lp-tag" style="--d:0"><span class="lp-tag-dot"></span>Free for FIRST Robotics teams</p>
-      <h1 style="--d:1">Find the money. <span class="lp-h1-soft">Run the season.</span></h1>
-      <p class="lp-lead" style="--d:2">Hand-checked grants, your season plan, budget and team assignments, in one place for mentors and students.</p>
-      <div class="lp-cta-row" style="--d:3">
-        <button type="button" class="btn btn-light" data-auth-open="signup">Create a free team</button>
-        <a href="grants.html" class="btn btn-outline">Browse grants</a>
-      </div>
-
-      <div class="lp-card">
-        <svg class="lp-card-wire" aria-hidden="true"><rect x="1" y="1" width="100%" height="100%" rx="17" pathLength="1"/></svg>
-        <form class="lp-search" action="grants.html" method="get" role="search">
-          <svg class="lp-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <label class="visually-hidden" for="lp-search-input">Search grants</label>
-          <input id="lp-search-input" name="q" type="search" placeholder="Search grants, e.g. rookie or Michigan" autocomplete="off">
-          <button type="submit" class="lp-search-go" aria-label="Find grants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </form>
-        <div class="lp-card-head"><span>Closing next</span><a href="grants.html">All grants</a></div>
-        <div class="lp-list" id="lp-grants-preview">
-          <div class="lp-row is-loading"><span class="status-dot tone-closed"></span><span class="lp-row-name">Reading live deadlines…</span></div>
+  <section class="hero" data-sky>
+    <div class="hero-foot">
+      <div class="hero-words" data-calm>
+        <h1>Run your whole robot season from one place</h1>
+        <p>Grants, deadlines, tasks and budget for FIRST Robotics Competition teams. Free, and kept up by volunteers.</p>
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-big btn-primary" data-auth-open="signup">Set up your team</button>
+          <a href="grants.html" class="btn btn-big btn-line">Browse grants</a>
         </div>
       </div>
+      <dl class="hero-dates" id="lp-dates">
+        <div><dt id="lp-kick-label">until Kickoff</dt><dd id="lp-kick">—</dd></div>
+        <div id="lp-next" hidden><dt id="lp-next-label"></dt><dd id="lp-next-days"></dd></div>
+      </dl>
+    </div>
+  </section>
 
-      <ul class="lp-stats" style="--d:5">
-        <li><strong id="lp-stat-grants">125+</strong><span>grants tracked</span></li>
-        <li><strong id="lp-stat-scholarships">80+</strong><span>scholarships</span></li>
-        <li><strong id="lp-stat-kickoff">—</strong><span id="lp-stat-kickoff-label">days to Kickoff</span></li>
+  <div class="ground">
+    <section class="route" id="lp-route" aria-labelledby="route-title">
+      <div class="route-stage">
+        <div class="route-copy">
+          <h2 id="route-title">The season, drawn like an auto path</h2>
+          <div class="route-now" aria-live="off">
+            <p class="route-phase" id="lp-route-phase">Preseason</p>
+            <p class="route-name" id="lp-route-name"></p>
+            <p class="route-date" id="lp-route-date"></p>
+            <p class="route-detail" id="lp-route-detail"></p>
+          </div>
+          <a href="season.html" class="route-link">Open the season tracker →</a>
+        </div>
+        <div class="route-map" id="lp-route-map"></div>
+      </div>
+    </section>
+
+    <section class="fit" aria-labelledby="fit-title">
+      <div class="wrap">
+        <div class="fit-top">
+          <h2 id="fit-title">Describe your team. Watch the list shrink.</h2>
+          <p class="fit-count" aria-live="polite"><strong id="lp-fit-n">—</strong> <span id="lp-fit-of"></span></p>
+        </div>
+        <div class="fit-body">
+          <div class="fit-asks" id="lp-fit-asks" role="group" aria-label="About your team"></div>
+          <div class="fit-list" id="lp-fit-list"><p class="finder-hint">Reading the live listings…</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hours" aria-labelledby="hours-title">
+      <div class="wrap hours-grid">
+        <div class="hours-copy">
+          <h2 id="hours-title">Know where the shop hours went</h2>
+          <p>Students start a task when they pick it up and stop when they put it down. Mentors read the log and can leave a note on any entry.</p>
+          <p>Try it. A second here counts as a minute.</p>
+        </div>
+        <div class="hours-demo" id="lp-hours" aria-label="Build log, sample">
+          <div class="hours-run">
+            <label class="visually-hidden" for="lp-hours-task">Task</label>
+            <select id="lp-hours-task">
+              <option>Wire the power distribution hub</option>
+              <option>Cut the bumper frame</option>
+              <option>Tune the turn-to-angle loop</option>
+            </select>
+            <p class="hours-clock" id="lp-hours-clock" role="timer">0h 00m</p>
+            <div class="hours-buttons">
+              <button type="button" class="btn btn-ink" id="lp-hours-go">Start task</button>
+              <button type="button" class="btn btn-bare" id="lp-hours-break" disabled>Take a break</button>
+            </div>
+          </div>
+          <div class="hours-log" id="lp-hours-log"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap index" aria-labelledby="index-title">
+      <h2 id="index-title">What’s in the hub</h2>
+      <ul>
+        <li><a href="grants.html"><b>Grants</b><span>Filtered to what your team can actually apply for</span><em id="lp-n-grants">Listed by hand</em></a></li>
+        <li><a href="scholarships.html"><b>Scholarships</b><span>For seniors and alumni, FIRST-specific and general STEM</span><em id="lp-n-scholarships"></em></a></li>
+        <li><a href="season.html"><b>Season tracker</b><span>A sample plan you can rewrite, with a calendar feed</span><em id="lp-n-season"></em></a></li>
+        <li><a href="budget.html"><b>Budget and sponsors</b><span>Income, costs and who still needs a thank-you</span><em>Per team</em></a></li>
+        <li><a href="assignments.html"><b>Assignments and build log</b><span>What each student owns today, and the hours behind it</span><em>Per student</em></a></li>
+        <li><a href="fundraising.html"><b>Fundraising ideas</b><span>Restaurant givebacks, sales and events</span><em id="lp-n-fundraising"></em></a></li>
+        <li><a href="resources.html"><b>Sponsorship resources</b><span>Packets and handbooks other teams have shared</span><em id="lp-n-resources"></em></a></li>
+        <li><a href="forum.html"><b>District forum</b><span>Borrow parts, share scouting, find a practice field</span><em id="lp-n-forum"></em></a></li>
       </ul>
-    </div>
-  </section>
+    </section>
 
-  <section class="lp-tape wrap" aria-labelledby="lp-tape-title">
-    <h2 class="lp-tape-title" id="lp-tape-title">Grantors listed include</h2>
-    <div class="lp-marquee">
-      <div class="lp-marquee-track" id="lp-marquee-track" tabindex="0" role="list" aria-label="Grantor names, scroll sideways"></div>
-    </div>
-    <p class="lp-marquee-more" id="lp-marquee-more">…and many more grants and scholarships.</p>
-  </section>
+    <section class="wrap answers" aria-label="Common questions">
+      <div><h3>What does it cost?</h3><p>Nothing. It’s a community project with no paid tier. Grants, scholarships and ideas are open to read without an account. Signing in adds saving, sync and the team tools.</p></div>
+      <div><h3>Is it an official FIRST site?</h3><p>No. FRC Hub is not affiliated with FIRST®. Check every date on the funder’s own site before you apply.</p></div>
+      <div><h3>Who keeps the listings right?</h3><p>Volunteers. Each grant shows when it was last verified, and “Report incorrect info” in the footer goes straight to them.</p></div>
+      <div><h3>Does every student need an account?</h3><p>Only for assignments and the shared team view. A mentor creates the team, then invites students with a code or an email.</p></div>
+    </section>
+  </div>
 
-  <section class="lp-section wrap lp-directory-wrap">
-    <div class="lp-directory-copy">
-      <h2>Everything the season needs, in one place</h2>
-      <p class="lp-body">Every team rebuilds the same things each fall: a grant spreadsheet, a build calendar, a budget nobody updates. FRC Hub does those jobs once, for free, and keeps mentors and students looking at the same deadlines.</p>
-    </div>
-    <nav class="directory" aria-label="FRC Hub tools">
-      <a href="grants.html" class="directory-row"><span class="directory-name">Grant &amp; scholarship finder</span><span class="directory-desc">Filter by deadline, 501(c)(3) needs and school programs. Save the ones that fit.</span><span class="directory-arrow" aria-hidden="true">→</span></a>
-      <a href="season.html" class="directory-row"><span class="directory-name">Season tracker</span><span class="directory-desc">A plan from Kickoff to week 1 that tells you if you're ahead or behind.</span><span class="directory-arrow" aria-hidden="true">→</span></a>
-      <a href="budget.html" class="directory-row"><span class="directory-name">Budget &amp; fundraising</span><span class="directory-desc">What you've raised against what the robot, travel and registration cost.</span><span class="directory-arrow" aria-hidden="true">→</span></a>
-      <a href="assignments.html" class="directory-row"><span class="directory-name">Assignments by subteam</span><span class="directory-desc">Daily tasks for build, programming or outreach, checked off person by person.</span><span class="directory-arrow" aria-hidden="true">→</span></a>
-      <a href="team.html" class="directory-row"><span class="directory-name">Team workspace &amp; build log</span><span class="directory-desc">Invite mentors and students, and record what got done each meeting.</span><span class="directory-arrow" aria-hidden="true">→</span></a>
-      <a href="forum.html" class="directory-row"><span class="directory-name">District forum</span><span class="directory-desc">Ask other teams about sponsors, parts and travel.</span><span class="directory-arrow" aria-hidden="true">→</span></a>
-    </nav>
-  </section>
-
-  <section class="lp-section lp-procedure-band">
-    <div class="wrap lp-procedure-wrap">
-      <h2>From kickoff to competition in three steps</h2>
-      <div class="lp-procedure">
-        <ol class="procedure">
-          <li><span class="procedure-num">1</span><div><h3>Make an account</h3><p>Sign in with Google or email. Free, no credit card, no trial.</p></div></li>
-          <li><span class="procedure-num">2</span><div><h3>Bring your team</h3><p>Add your team number and invite mentors and students by email.</p></div></li>
-          <li><span class="procedure-num">3</span><div><h3>Run the season</h3><p>Check off milestones, chase grants before they close, and log every build day.</p></div></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="lp-section wrap lp-faq-wrap">
-    <h2>Questions teams ask first</h2>
-    <div class="lp-faq">
-      <details>
-        <summary>Is it really free?</summary>
-        <p>Yes. FRC Hub is a community project with no paid tier. You can browse grants and scholarships without an account; signing in adds saving, sync and team features.</p>
-      </details>
-      <details>
-        <summary>Is this run by FIRST?</summary>
-        <p>No. FRC Hub is community-maintained and not affiliated with FIRST®. Always confirm details on the funder's own site before you apply.</p>
-      </details>
-      <details>
-        <summary>How current is the grant data?</summary>
-        <p>Each grant shows when it was last verified. If something's wrong, the "Report incorrect info" link in the footer goes straight to the maintainers.</p>
-      </details>
-      <details>
-        <summary>Do students need their own accounts?</summary>
-        <p>Only if they want assignments and the shared team view. A mentor can create the team and invite students by email.</p>
-      </details>
-    </div>
-  </section>
-
-  <section class="lp-closing">
-    <div class="lp-arc lp-arc-closing" aria-hidden="true"><span class="lp-arc-line"></span></div>
-    <div class="wrap lp-closing-inner">
-      <h2 id="lp-closing-title">Build season is coming. Get ahead of it.</h2>
-      <p>Set up your team in a few minutes and walk into Kickoff with a plan.</p>
-      <div class="lp-cta-row">
-        <button type="button" class="btn btn-light" data-auth-open="signup">Create your team</button>
-        <a href="grants.html" class="btn btn-outline">Browse grants</a>
-      </div>
+  <section class="closing" data-sky>
+    <div class="closing-words" data-calm>
+      <h2 id="lp-closing-title">Kickoff is coming</h2>
+      <p>Have the plan ready before the game is.</p>
+      <button type="button" class="btn btn-big btn-primary" data-auth-open="signup">Set up your team</button>
     </div>
   </section>
 </div>
 
-<main class="site-main" id="dashboard-view" data-enter>
-  <div class="lp-arc dash-arc" aria-hidden="true"><span class="lp-arc-line"></span></div>
-  <section class="hero" id="hero-signed-out">
-    <div class="hero-grid">
-      <h1>Everything your<br>season needs, in one place.</h1>
-      <p class="lead">Season pace, grants closing soon, and the rest of the toolkit — all in one dashboard. Sign in to save grants, sync your season tracker (a sample plan you can fully customize) across devices, and join your team.</p>
-      <div class="hero-cta-row">
-        <button type="button" class="nav-cta" data-auth-open="signup">Sign in / Sign up</button>
-        <a href="grants.html" class="hero-secondary-btn">Browse grants</a>
-      </div>
+
+<main class="site-main" id="dashboard-view">
+  <section class="page-head" id="hero-signed-out">
+    <h1>Your season, in one place</h1>
+    <p>Sign in to save grants, sync your season tracker and join your team.</p>
+    <div class="hero-cta-row">
+      <button type="button" class="btn btn-primary" data-auth-open="signup">Create an account</button>
+      <a href="grants.html" class="hero-secondary-btn">Browse grants</a>
     </div>
-    <div class="hr-divider"></div>
   </section>
 
-  <section class="hero hero-personal" id="hero-signed-in" hidden>
-    <div class="hero-grid">
+  <section class="hero-personal page-head" id="hero-signed-in" hidden>
+
       <h1 id="hero-personal-greeting">Welcome back.</h1>
       <div id="hero-personal-body"></div>
-    </div>
-    <div class="hr-divider"></div>
+
   </section>
 
+  <div class="deck">
   <section class="dash-grid">
     <a href="season.html" class="dash-card dash-season" id="dash-season">
-      <div class="dash-card-head">
-        <span class="eyebrow">Season Tracker</span>
-        <span class="dash-arrow">→</span>
-      </div>
+      <h2 class="dash-title">Season Tracker <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></h2>
       <div id="dash-season-body">Loading…</div>
       <p class="sample-note">Sample plan — add, edit, or remove anything.</p>
     </a>
 
     <a href="assignments.html" class="dash-card dash-assignments" id="dash-assignments" hidden>
-      <div class="dash-card-head">
-        <span class="eyebrow">Today's assignments</span>
-        <span class="dash-arrow">→</span>
-      </div>
+      <h2 class="dash-title">Today's assignments <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></h2>
       <div id="dash-assignments-body">Loading…</div>
     </a>
 
     <a href="grants.html#grants" class="dash-card dash-grants" id="dash-grants">
-      <div class="dash-card-head">
-        <span class="eyebrow">Grants closing soon</span>
-        <span class="dash-arrow">→</span>
-      </div>
+      <h2 class="dash-title">Grants closing soon <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></h2>
       <div id="dash-grants-body">Loading…</div>
     </a>
-  </section>
 
-  <section class="dash-grid">
     <a href="saved-grants.html" class="dash-card dash-saved" id="dash-saved">
-      <div class="dash-card-head">
-        <span class="eyebrow">Saved grants</span>
-        <span class="dash-arrow">→</span>
-      </div>
+      <h2 class="dash-title">Saved grants <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></h2>
       <div id="dash-saved-body">Loading…</div>
     </a>
 
     <a href="forum.html" class="dash-card dash-forum" id="dash-forum">
-      <div class="dash-card-head">
-        <span class="eyebrow">Recent forum activity</span>
-        <span class="dash-arrow">→</span>
-      </div>
+      <h2 class="dash-title">Recent forum activity <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></h2>
       <div id="dash-forum-body">Loading…</div>
     </a>
   </section>
+  </div>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>FRC Hub — a community-maintained toolkit for FIRST Robotics Competition teams.</span>
-    <span>Not affiliated with FIRST®.</span>
-    <nav class="footer-links">
+    <p>FRC Hub is a free, community-maintained toolkit for FIRST Robotics Competition teams. Not affiliated with FIRST®.</p>
+    <nav class="footer-links" aria-label="Footer">
       <a href="https://github.com/sportsreyu-coder/frc-hub/issues/new?title=Incorrect%20info%20on%20FRC%20Hub">Report incorrect info</a>
       <a href="mailto:sportsreyu@gmail.com?subject=Contact%20from%20FRC%20Hub">Contact</a>
       <a href="roadmap.html">Roadmap</a>
@@ -249,9 +226,9 @@
 <script src="js/auth-header.js"></script>
 <script src="js/team.js"></script>
 <script src="js/auth-modal.js"></script>
+<script src="js/field.js"></script>
 <script src="js/fx.js" defer></script>
 <script src="js/mobile-nav.js"></script>
-<script src="js/nav-dropdown.js"></script>
 <script src="js/season-core.js"></script>
 <script src="js/season-data.js"></script>
 <script src="js/grant-status.js"></script>

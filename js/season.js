@@ -757,7 +757,7 @@
   // person, color-keyed off their token so the same person reads the
   // same color everywhere. Whole-subteam assignments stay text-only
   // (there's no one person to show an avatar for), via assignSummary.
-  var AVATAR_COLORS = ["#0d9488", "#f97316", "#2563eb", "#0891b2", "#db2777", "#15803d", "#c2410c"];
+  var AVATAR_COLORS = ["#0b776e", "#b4500a", "#2563eb", "#0a7490", "#c81e68", "#15803d", "#8a3f0c"];
   function initialsFor(name) {
     var parts = (name || "").trim().split(/\s+/).filter(Boolean);
     if (!parts.length) return "?";
@@ -1240,7 +1240,7 @@
         chk.addEventListener("change", function () { toggleGeneric(o.id); });
         var body = el("div", { class: "ms-body" }, [
           el("div", { class: "ms-top" }, [
-            el("span", { class: "ms-label" }, [isVideo ? "📹 Post progress video" : "📝 Update build blog"]),
+            el("span", { class: "ms-label" }, [isVideo ? "Post progress video" : "Update build blog"]),
             el("span", { class: "ms-date" }, [formatDate(date)]),
           ]),
         ]);
@@ -1416,7 +1416,7 @@
       items.push({
         id: o.id,
         date: oaDate, team: "business", kind: "oa",
-        short: isVideo ? "📹 Post OA Update" : "📝 Update Build Blog",
+        short: isVideo ? "Post OA Update" : "Update Build Blog",
         title: isVideo ? "Open Alliance: post this week's progress update video" : "Open Alliance: update the build blog",
         detail: isVideo
           ? "Open Alliance teams publicly post a short progress-update video on the cadence your team set in Team Settings."
@@ -1456,7 +1456,7 @@
       items.push({
         id: g.id,
         date: g.date, team: "business", kind: "grant", category: "grant",
-        short: "💰 " + g.name, title: g.name + " — grant deadline",
+        short: g.name, title: g.name + " — grant deadline",
         detail: (g.notes ? g.notes + " " : "") + "Status: " + g.status.replace("-", " ") + ". Always confirm on the grantor's own site.",
         isDone: function () { return !!progress[g.id]; },
         toggle: function () { toggleGeneric(g.id); },

@@ -317,7 +317,7 @@
       return { label: m.label, date: m.date, tag: "Task" };
     });
 
-    body.appendChild(el("p", { class: "finder-hint", style: "margin:14px 0 0;" }, ["Next up"]));
+    body.appendChild(el("p", { class: "hero-next-title" }, ["Next up"]));
     var list = el("div", { class: "hero-next-list" });
     var combined = nextTasks.slice(0, 3);
     if (!combined.length) {
@@ -342,7 +342,7 @@
             .filter(function (g) { return ids.indexOf(g.id) !== -1 && g.closeDate && window.GrantStatus.getGrantStatus(g) === "closing-soon"; })
             .sort(function (a, b) { return window.GrantStatus.parseDate(a.closeDate) - window.GrantStatus.parseDate(b.closeDate); });
           if (!closing.length) return;
-          body.appendChild(el("p", { class: "finder-hint", style: "margin:14px 0 0;" }, ["Saved grants closing soon"]));
+          body.appendChild(el("p", { class: "hero-next-title" }, ["Saved grants closing soon"]));
           var savedList = el("div", { class: "hero-next-list" });
           closing.slice(0, 3).forEach(function (g) {
             savedList.appendChild(el("div", { class: "hero-next-row" }, [

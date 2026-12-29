@@ -3,56 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FRC Hub — Forum</title>
+<title>Forum · FRC Hub</title>
 <meta name="description" content="Coordinate with FRC teams in your district — practice fields, carpools, scrimmages — or trade parts, find mentors, and line up scouting partnerships across teams.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=4">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=4">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FRC Hub">
 <meta property="og:title" content="FRC Hub — Forum">
 <meta property="og:description" content="Coordinate with FRC teams in your district — practice fields, carpools, scrimmages — or trade parts, find mentors, and line up scouting partnerships across teams.">
 <meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#070b09">
 <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="page-forum">
 
+<a class="skip-link" href="#content">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
-    <a href="index.html" class="brand" aria-label="FRC Hub home">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="brand-mark-bg"/><polygon points="16,6.5 24.23,11.25 24.23,20.75 16,25.5 7.77,20.75 7.77,11.25" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><polygon points="16,12.4 19.12,14.2 19.12,17.8 16,19.6 12.88,17.8 12.88,14.2" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg><span class="brand-name">FRC Hub</span>
-    </a>
-    <nav class="main-nav" id="main-nav">
-      <div class="nav-dropdown-group" id="nav-dashboard-group">
-        <a href="index.html" class="nav-dropdown-trigger" id="nav-dashboard-trigger" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg><span>Dashboard</span><svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
-        <div class="nav-dropdown-menu" id="nav-dashboard-menu">
-          <a href="season.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><span>Season Tracker</span></a>
-          <a href="budget.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg><span>Budget</span></a>
-          <a href="fundraising.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg><span>Fundraising</span></a>
-          <a href="assignments.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg><span>Assignments</span></a>
-        </div>
-      </div>
-      <div class="nav-dropdown-group" id="nav-grants-group">
-        <a href="grants.html" class="nav-dropdown-trigger" id="nav-grants-trigger" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg><span>Find grants</span><svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
-        <div class="nav-dropdown-menu" id="nav-grants-menu">
-          <a href="saved-grants.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg><span>Saved Grants</span></a>
-        </div>
-      </div>
-      <a href="scholarships.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg><span>Scholarships</span></a>
-      <a href="forum.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg><span>Forum</span></a>
-      <a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg><span>Resources</span></a>
-    </nav>
-    <div class="account-slot" id="account-slot">
-      <a href="account.html" class="nav-cta">Sign in</a>
+  <a href="index.html" class="brand" aria-label="FRC Hub home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" class="brand-mark-bg"/><polygon points="16,6.5 24.23,11.25 24.23,20.75 16,25.5 7.77,20.75 7.77,11.25" fill="none" class="brand-mark-nut" stroke-width="2.4" stroke-linejoin="round"/><polygon points="16,12.4 19.12,14.2 19.12,17.8 16,19.6 12.88,17.8 12.88,14.2" class="brand-mark-core"/></svg><span class="brand-name">FRC Hub</span></a>
+  <nav class="main-nav" id="main-nav" aria-label="Main">
+    <span class="nav-mark" aria-hidden="true"></span>
+    <div class="nav-set" role="group" aria-label="Season">
+      <a href="index.html">Home</a>
+      <a href="season.html" data-top>Season tracker</a>
+      <a href="assignments.html">Assignments</a>
+      <a href="budget.html" data-top>Budget</a>
+      <a href="team.html" id="nav-team-link" hidden>Team</a>
     </div>
-    <button class="nav-toggle" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  </div>
+    <div class="nav-set" role="group" aria-label="Funding">
+      <a href="grants.html" data-top="Grants">Find grants</a>
+      <a href="saved-grants.html">Saved grants</a>
+      <a href="scholarships.html" data-top>Scholarships</a>
+      <a href="fundraising.html">Fundraising</a>
+    </div>
+    <div class="nav-set" role="group" aria-label="Community">
+      <a href="forum.html" data-top class="active" aria-current="page">Forum</a>
+      <a href="resources.html">Resources</a>
+      <a href="roadmap.html">Roadmap</a>
+    </div>
+  </nav>
+  <div class="account-slot" id="account-slot"><a href="account.html" class="nav-cta">Sign in</a></div>
+  <button type="button" class="nav-toggle" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
 </header>
 
-<main class="site-main">
+<main class="site-main" id="content">
   <div id="config-warning" class="config-warning" hidden>
     Supabase isn't configured yet. Add your project URL and anon key to
     <code>js/supabase-config.js</code> and run <code>supabase/schema.sql</code> before the forum will work.
@@ -62,13 +59,14 @@
   <section id="forum-directory">
     <div class="page-head">
       <h1>Forum</h1>
-      <p>Not a general Q&amp;A forum — for that, Chief Delphi already does it well. This is for practical team-to-team stuff: coordinating with teams in your district, and trading parts, mentors, or scouting partnerships with any team.</p>
-      <p class="finder-hint">Anyone can read every board. Posting a thread or reply requires signing in and setting your team number — posts are shown under your team, never your real name or email. Keep it on-topic and be a good pit neighbor; any post can be reported, and reports go to the site's moderators.</p>
+      <p>For practical team-to-team things: coordinating in your district, and trading parts, mentors or scouting with any team. For general questions, Chief Delphi already does it well.</p>
     </div>
 
+    <div class="deck">
     <div id="forum-mod-queue" hidden></div>
 
     <div id="your-district-section"></div>
+    <p class="finder-hint forum-rules">Anyone can read every board. To post, sign in and set your team number: posts show your team, never your name or email. Any post can be reported to the moderators.</p>
 
     <div class="forum-section">
       <div class="eyebrow">Districts</div>
@@ -79,13 +77,15 @@
       <div class="eyebrow">Team-to-team</div>
       <div class="simple-grid" id="matchmaking-board-grid"></div>
     </div>
+    </div>
   </section>
 
   <!-- ---- Thread list for one board ---- -->
   <section id="forum-thread-list" hidden>
-    <a href="forum.html" class="forum-back">← All boards</a>
+        <a href="forum.html" class="forum-back">← All boards</a>
     <div class="page-head" id="board-head"></div>
 
+    <div class="deck deck-narrow">
     <div id="new-thread-gate"></div>
     <form id="new-thread-form" class="new-thread-form" hidden>
       <input type="text" id="new-thread-title" placeholder="Thread title" maxlength="120" required>
@@ -94,10 +94,12 @@
     </form>
 
     <div class="thread-list" id="thread-list"></div>
+    </div>
   </section>
 
   <!-- ---- Single thread ---- -->
   <section id="forum-thread-detail" hidden>
+    <div class="deck deck-narrow deck-alone">
     <a href="#" class="forum-back" id="back-to-board">← Back to board</a>
     <div id="thread-post"></div>
     <div class="reply-list" id="reply-list"></div>
@@ -107,14 +109,14 @@
       <textarea id="reply-body" placeholder="Write a reply…" rows="3" maxlength="10000" required></textarea>
       <button type="submit" class="submit-btn-sm">Post reply</button>
     </form>
+    </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>FRC Hub — a community-maintained toolkit for FIRST Robotics Competition teams.</span>
-    <span>Not affiliated with FIRST®. Be a good pit neighbor — this is a small community, act like it.</span>
-    <nav class="footer-links">
+    <p>FRC Hub is a free, community-maintained toolkit for FIRST Robotics Competition teams. Not affiliated with FIRST®. Be a good pit neighbor — this is a small community, act like it.</p>
+    <nav class="footer-links" aria-label="Footer">
       <a href="https://github.com/sportsreyu-coder/frc-hub/issues/new?title=Incorrect%20info%20on%20FRC%20Hub">Report incorrect info</a>
       <a href="mailto:sportsreyu@gmail.com?subject=Contact%20from%20FRC%20Hub">Contact</a>
       <a href="roadmap.html">Roadmap</a>
@@ -130,9 +132,9 @@
 <script src="js/auth-header.js"></script>
 <script src="js/forum-data.js"></script>
 <script src="js/auth-modal.js"></script>
+<script src="js/field.js"></script>
 <script src="js/fx.js" defer></script>
 <script src="js/mobile-nav.js"></script>
-<script src="js/nav-dropdown.js"></script>
 <script src="js/forum.js"></script>
 </body>
 </html>

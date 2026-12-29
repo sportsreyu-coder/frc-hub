@@ -265,10 +265,20 @@
 
   // ---------- Behavior ----------
 
+  // While the dialog is open the page behind it can't be reached.
+  var cameFrom = null;
+  function setPageInert(on) {
+    [].forEach.call(document.body.children, function (n) {
+      if (n !== overlay && !/^(SCRIPT|STYLE)$/.test(n.tagName)) n.inert = on;
+    });
+  }
+
   function open(opts) {
     opts = opts || {};
     if (!overlay) build();
+    if (overlay.hidden) cameFrom = document.activeElement;
     overlay.hidden = false;
+    setPageInert(true);
     document.body.classList.add("am-open");
     if (user) { routeOnboarding(); return; }
     setMode(opts.mode || "signin");
@@ -276,7 +286,10 @@
   function close() {
     if (!overlay) return;
     overlay.hidden = true;
+    setPageInert(false);
     document.body.classList.remove("am-open");
+    if (cameFrom && cameFrom.isConnected && cameFrom !== document.body) cameFrom.focus();
+    cameFrom = null;
   }
 
   function redirectUrl() { return window.location.origin + window.location.pathname; }

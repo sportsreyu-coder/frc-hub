@@ -86,11 +86,13 @@
       });
       var card = el("div", { class: "simple-card has-save-btn" }, [
         saveBtn,
-        el("span", { class: "badge" }, [CATEGORY_LABELS[s.category] || s.category]),
-        el("a", { class: "title-link", href: s.link, target: "_blank", rel: "noopener" }, [s.name]),
-        el("p", { class: "scholarship-provider" }, [s.provider]),
-        el("p", { class: "scholarship-meta" }, ["💰 " + s.amount]),
-        el("p", { class: "scholarship-meta" }, ["📅 " + s.deadline]),
+        el("div", { class: "sc-who" }, [
+          el("a", { class: "title-link", href: s.link, target: "_blank", rel: "noopener" }, [s.name]),
+          el("p", { class: "scholarship-provider" }, [s.provider]),
+          el("span", { class: "badge" }, [CATEGORY_LABELS[s.category] || s.category]),
+        ]),
+        el("p", { class: "scholarship-meta scholarship-amount" }, [s.amount]),
+        el("p", { class: "scholarship-meta" }, [s.deadline]),
         s.notes ? el("p", {}, [s.notes]) : null,
         verifiedText ? el("div", { class: "gc-verified" }, [verifiedText]) : null,
       ]);

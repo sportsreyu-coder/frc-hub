@@ -1,6 +1,4 @@
-// Makes the hamburger button at <= 720px actually open the main nav
-// (F3) -- it previously had no listener at all, so the five main pages
-// were unreachable on a phone except through the footer.
+// Below 1000px the rail becomes a drawer behind the menu button.
 (function () {
   "use strict";
 
@@ -8,30 +6,20 @@
   var nav = document.getElementById("main-nav");
   if (!toggle || !nav) return;
 
-  function close() {
-    nav.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
+  function set(open) {
+    nav.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
   }
-  function open() {
-    nav.classList.add("open");
-    toggle.setAttribute("aria-expanded", "true");
-  }
-
   toggle.setAttribute("aria-expanded", "false");
   toggle.setAttribute("aria-controls", "main-nav");
-  toggle.addEventListener("click", function (e) {
-    e.stopPropagation();
-    if (nav.classList.contains("open")) close(); else open();
-  });
+  toggle.addEventListener("click", function () { set(!nav.classList.contains("open")); });
 
-  nav.addEventListener("click", function (e) { e.stopPropagation(); });
-  document.addEventListener("click", close);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
-
-  // A link tap should close the menu too (it's about to navigate, but
-  // closing first avoids a flash of the open menu on the next page if
-  // the browser restores scroll/DOM state from bfcache).
-  nav.querySelectorAll("a").forEach(function (a) {
-    a.addEventListener("click", close);
+  document.addEventListener("click", function (e) {
+    if (!nav.contains(e.target) && !toggle.contains(e.target)) set(false);
   });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("open")) { set(false); toggle.focus(); }
+  });
+  // Close before navigating, so the page isn't restored with the drawer open.
+  nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
 })();

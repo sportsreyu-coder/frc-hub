@@ -96,7 +96,7 @@
           ? el("a", { class: "title-link", href: item.link, target: "_blank", rel: "noopener" }, [item.name])
           : el("span", { class: "title-link" }, [item.name]),
         item.payout ? el("div", { class: "gc-amount" }, [item.payout + "% back"]) : null,
-        item.notes ? el("p", {}, [item.notes]) : null,
+        item.notes && item.notes !== item.payout + "%" && item.notes !== item.payout + "% back" ? el("p", {}, [item.notes]) : null,
       ];
       if (state) {
         children.push(el("a", {

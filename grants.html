@@ -3,96 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FRC Hub — Find Grants</title>
+<title>Find Grants · FRC Hub</title>
 <meta name="description" content="A searchable database of FIRST Robotics Competition grants, sponsorships, and fundraising opportunities — filtered by what your team is actually eligible for.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=4">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=4">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FRC Hub">
 <meta property="og:title" content="FRC Hub — Find Grants">
 <meta property="og:description" content="A searchable database of FIRST Robotics Competition grants, sponsorships, and fundraising opportunities — filtered by what your team is actually eligible for.">
 <meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#070b09">
 <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="page-grants">
 
+<a class="skip-link" href="#content">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
-    <a href="index.html" class="brand" aria-label="FRC Hub home">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="brand-mark-bg"/><polygon points="16,6.5 24.23,11.25 24.23,20.75 16,25.5 7.77,20.75 7.77,11.25" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><polygon points="16,12.4 19.12,14.2 19.12,17.8 16,19.6 12.88,17.8 12.88,14.2" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg><span class="brand-name">FRC Hub</span>
-    </a>
-    <nav class="main-nav" id="main-nav">
-      <div class="nav-dropdown-group" id="nav-dashboard-group">
-        <a href="index.html" class="nav-dropdown-trigger" id="nav-dashboard-trigger" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg><span>Dashboard</span><svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
-        <div class="nav-dropdown-menu" id="nav-dashboard-menu">
-          <a href="season.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><span>Season Tracker</span></a>
-          <a href="budget.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg><span>Budget</span></a>
-          <a href="fundraising.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg><span>Fundraising</span></a>
-          <a href="assignments.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg><span>Assignments</span></a>
-          <a href="team.html" id="nav-team-link" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span>Team</span></a>
-        </div>
-      </div>
-      <div class="nav-dropdown-group" id="nav-grants-group">
-        <a href="grants.html" class="nav-dropdown-trigger active" id="nav-grants-trigger" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg><span>Find grants</span><svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
-        <div class="nav-dropdown-menu" id="nav-grants-menu">
-          <a href="saved-grants.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg><span>Saved Grants</span></a>
-        </div>
-      </div>
-      <a href="scholarships.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg><span>Scholarships</span></a>
-      <a href="forum.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg><span>Forum</span></a>
-      <a href="resources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg><span>Resources</span></a>
-    </nav>
-    <div class="account-slot" id="account-slot">
-      <a href="account.html" class="nav-cta">Sign in</a>
+  <a href="index.html" class="brand" aria-label="FRC Hub home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" class="brand-mark-bg"/><polygon points="16,6.5 24.23,11.25 24.23,20.75 16,25.5 7.77,20.75 7.77,11.25" fill="none" class="brand-mark-nut" stroke-width="2.4" stroke-linejoin="round"/><polygon points="16,12.4 19.12,14.2 19.12,17.8 16,19.6 12.88,17.8 12.88,14.2" class="brand-mark-core"/></svg><span class="brand-name">FRC Hub</span></a>
+  <nav class="main-nav" id="main-nav" aria-label="Main">
+    <span class="nav-mark" aria-hidden="true"></span>
+    <div class="nav-set" role="group" aria-label="Season">
+      <a href="index.html">Home</a>
+      <a href="season.html" data-top>Season tracker</a>
+      <a href="assignments.html">Assignments</a>
+      <a href="budget.html" data-top>Budget</a>
+      <a href="team.html" id="nav-team-link" hidden>Team</a>
     </div>
-    <button class="nav-toggle" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  </div>
+    <div class="nav-set" role="group" aria-label="Funding">
+      <a href="grants.html" data-top="Grants" class="active" aria-current="page">Find grants</a>
+      <a href="saved-grants.html">Saved grants</a>
+      <a href="scholarships.html" data-top>Scholarships</a>
+      <a href="fundraising.html">Fundraising</a>
+    </div>
+    <div class="nav-set" role="group" aria-label="Community">
+      <a href="forum.html" data-top>Forum</a>
+      <a href="resources.html">Resources</a>
+      <a href="roadmap.html">Roadmap</a>
+    </div>
+  </nav>
+  <div class="account-slot" id="account-slot"><a href="account.html" class="nav-cta">Sign in</a></div>
+  <button type="button" class="nav-toggle" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
 </header>
 
-<main class="site-main" id="top">
-
-  <section class="hero">
-    <div class="hero-grid">
-      <h1>Grants your team<br>can actually get.</h1>
-      <p class="lead">Every grant, sponsorship, and fundraising lead teams have collected, filterable by your team's real situation — rookie status, 501(c)(3), mentor connections, geography.</p>
-    </div>
-    <div class="hr-divider"></div>
+<main class="site-main" id="content">
+  <section class="page-head">
+    <h1>Find grants</h1>
+    <p>Set your team’s real situation once. Only grants you truly can’t get are hidden.</p>
   </section>
 
-  <section id="grants" class="finder-top-row">
-    <div class="search-row">
-      <input type="text" id="search-input" placeholder="Search grants">
+  <div class="deck">
+  <section class="bay coming-up" aria-labelledby="coming-up-title">
+    <div class="coming-side">
+      <h2 id="coming-up-title">Dates coming up</h2>
+      <p class="finder-hint" id="stat-undated-note"></p>
+      <a href="season.html?sub=grants">Full deadline calendar →</a>
     </div>
-    <button type="button" class="filters-toggle-btn" id="filters-toggle-btn" aria-expanded="false" aria-controls="filter-panel">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line><circle cx="9" cy="6" r="2" fill="var(--bg-card)"></circle><circle cx="15" cy="12" r="2" fill="var(--bg-card)"></circle><circle cx="7" cy="18" r="2" fill="var(--bg-card)"></circle></svg>
-      <span id="filters-toggle-label">Filters</span>
-    </button>
-    <p class="finder-hint search-hint">Try a name, state, or keyword — "Texas", "corporate", "sustainability".</p>
+    <div class="dates-table" id="dates-table"></div>
   </section>
 
-  <div class="chip-row" aria-label="Quick filters" style="margin: 12px 0 20px;">
+  <section class="criteria-queue-wrap" id="criteria-queue" hidden></section>
+
+  <div class="bay finder">
+    <dl class="tally">
+      <div><dt>tracked</dt><dd id="stat-total">—</dd></div>
+      <div><dt>open now</dt><dd id="stat-open">—</dd></div>
+      <div><dt>any state</dt><dd id="stat-geo">—</dd></div>
+      <div><dt>no 501(c)(3) needed</dt><dd id="stat-no501">—</dd></div>
+    </dl>
+    <section id="grants" class="finder-top-row">
+      <div class="search-row">
+        <label class="visually-hidden" for="search-input">Search grants</label>
+        <input type="search" id="search-input" placeholder="Search by name, state or keyword">
+        <button type="button" class="filters-toggle-btn" id="filters-toggle-btn" aria-expanded="false" aria-controls="filter-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+          <span id="filters-toggle-label">Filters</span>
+        </button>
+      </div>
+      <div class="chip-row" aria-label="Quick filters">
     <button type="button" class="chip" data-filter="boost" data-value="rookie-friendly">Rookie-friendly</button>
     <button type="button" class="chip" data-filter="c3" data-value="neither">No 501(c)(3) required</button>
     <button type="button" class="chip" data-filter="school" data-value="school">School program applicable</button>
     <button type="button" class="chip" data-filter="state" data-value="__nationwide__">No location restrictions</button>
     <button type="button" class="chip" data-tone="green" data-filter="status" data-value="open">Open right now</button>
   </div>
-
-  <section class="category-bar" id="filter-panel" style="flex-direction:column; align-items:stretch;" hidden>
-    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:32px; flex-wrap:wrap;">
-      <div>
-        <h2>Eligibility finder</h2>
-        <p>Tell us your team's real situation. We only hide a grant when it's actually unavailable to you — everything else stays visible.</p>
-      </div>
-      <button class="reset-btn" id="reset-filters">Reset all</button>
-    </div>
-
-    <div class="finder">
-      <div class="finder-grid">
+    </section>
+    <section class="filter-panel" id="filter-panel" hidden>
+      <div class="filter-grid">
         <div class="finder-group">
           <div class="eyebrow">Status</div>
           <div class="chip-row">
@@ -123,9 +123,7 @@
           </select>
           <p class="finder-hint" id="state-hint">We match your state against what each grant's notes actually say — always double check on the grantor's own site.</p>
         </div>
-      </div>
-
-      <div class="finder-boost">
+        <div class="finder-boost">
         <div class="eyebrow">Highlight great-fit grants</div>
         <p class="boost-note">These never hide anything — they just move a strong match to the top and mark it, since having one of these doesn't disqualify you from anything else.</p>
         <div class="chip-row">
@@ -135,12 +133,10 @@
           <button class="chip" data-filter="boost" data-value="sustainability">Sustainability project</button>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="criteria-queue-wrap" id="criteria-queue" hidden></section>
-
-  <section class="grants-results">
+      </div>
+      <button type="button" class="link-btn" id="reset-filters">Reset all</button>
+    </section>
+    <section class="grants-results">
     <div class="active-filter-chips" id="active-filter-chips" hidden></div>
     <div class="results-row">
       <span class="results-count" id="results-count"></span>
@@ -166,47 +162,14 @@
       <div class="excluded-list" id="excluded-list" hidden></div>
     </div>
   </section>
-
-  <section class="snap-section">
-    <div class="snap-col">
-      <div class="eyebrow">Snapshot</div>
-      <div class="stat-list">
-        <div class="stat-card">
-          <div><div class="label">Grants tracked</div><div class="sub">community database</div></div>
-          <div class="num" id="stat-total">—</div>
-        </div>
-        <div class="stat-card">
-          <div><div class="label">Currently open</div><div class="sub">accepting applications</div></div>
-          <div class="num green" id="stat-open">—</div>
-        </div>
-        <div class="stat-card">
-          <div><div class="label">No geo limits</div><div class="sub">open to any state</div></div>
-          <div class="num" id="stat-geo">—</div>
-        </div>
-        <div class="stat-card">
-          <div><div class="label">No 501(c)(3)</div><div class="sub">no nonprofit status needed</div></div>
-          <div class="num" id="stat-no501">—</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="snap-col">
-      <div class="dates-head">
-        <div class="eyebrow">Coming up</div>
-        <a href="season.html?sub=grants">Full deadline calendar →</a>
-      </div>
-      <div class="dates-table" id="dates-table"></div>
-    </div>
-    <p class="finder-hint snap-note" id="stat-undated-note"></p>
-  </section>
-
+  </div>
+  </div>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>FRC Hub — a community-maintained toolkit for FIRST Robotics Competition teams.</span>
-    <span>Not affiliated with FIRST®. Always confirm eligibility and deadlines on the grantor's own site.</span>
-    <nav class="footer-links">
+    <p>FRC Hub is a free, community-maintained toolkit for FIRST Robotics Competition teams. Not affiliated with FIRST®. Always confirm eligibility and deadlines on the grantor's own site.</p>
+    <nav class="footer-links" aria-label="Footer">
       <a href="https://github.com/sportsreyu-coder/frc-hub/issues/new?title=Incorrect%20info%20on%20FRC%20Hub">Report incorrect info</a>
       <a href="mailto:sportsreyu@gmail.com?subject=Contact%20from%20FRC%20Hub">Contact</a>
       <a href="roadmap.html">Roadmap</a>
@@ -223,9 +186,9 @@
 <script src="js/forum-data.js"></script>
 <script src="js/team.js"></script>
 <script src="js/auth-modal.js"></script>
+<script src="js/field.js"></script>
 <script src="js/fx.js" defer></script>
 <script src="js/mobile-nav.js"></script>
-<script src="js/nav-dropdown.js"></script>
 <script src="js/grant-status.js"></script>
 <script src="js/saved-grants.js"></script>
 <script src="js/criteria.js"></script>
