@@ -23,8 +23,10 @@ the left, separate dark panels with the field showing between them, ruled rows.
 - **Colour:** tokens are at the top of `css/styles.css`. Near-black green
   ground, one lamp green (`--accent`) for actions and progress. Red, amber and
   blue appear only as status or subteam colours, always beside a word.
-- **Type:** Host Grotesk throughout, at medium weight. Normal case. No small
-  label above a heading, no monospace.
+- **Type:** Source Serif 4 (`--font-display`) at a light-medium weight for
+  titles, item names and large figures; Figtree (`--font-sans`) for everything
+  else, including dashboard card titles. Nothing under 20px in the serif.
+  Normal case. No small label above a heading, no monospace.
 - **Text never sits straight on the moving field** except page titles. Put it
   in a panel (`.bay` or `.deck > section`).
 - **Layout:** the rail holds every page link; under 1000px it is a drawer.
