@@ -1,7 +1,6 @@
 // Shared avatar-color palette -- used by auth-header.js (the header
-// avatar's colored ring), account.js (the customization picker) and
-// forum.js (coloring a poster's team badge) so all three agree on the
-// same value -> hex mapping instead of duplicating it three times.
+// avatar's colored ring) and account.js (the customization picker) so
+// both agree on the same value -> hex mapping.
 window.FRC_AVATAR_COLORS = [
   { value: "blue", hex: "#2e63c8" },
   { value: "red", hex: "#c8422e" },

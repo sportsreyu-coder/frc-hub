@@ -178,50 +178,6 @@
     window.SavedGrants.onChange(paint);
   }
 
-  // ---- Recent forum activity widget (D3) ----
-
-  function renderForumWidget() {
-    var body = document.getElementById("dash-forum-body");
-    var sb = window.__frcHubSupabase;
-    if (!sb) {
-      body.innerHTML = "";
-      body.appendChild(el("p", { class: "dash-sub" }, ["Forum activity needs the site's Supabase config."]));
-      return;
-    }
-
-    function load() {
-      body.innerHTML = "Loading…";
-      sb.from("forum_posts")
-        .select("title, board, created_at")
-        .order("created_at", { ascending: false })
-        .limit(3)
-        .then(function (res) {
-          body.innerHTML = "";
-          if (res.error) {
-            body.appendChild(el("p", { class: "dash-sub" }, ["Couldn't load forum activity."]));
-            body.appendChild(retryButton(load));
-            return;
-          }
-          var posts = res.data || [];
-          if (!posts.length) {
-            body.appendChild(el("div", { class: "dash-headline" }, ["Quiet so far"]));
-            body.appendChild(el("p", { class: "dash-sub" }, ["Be the first to post on your district board."]));
-            return;
-          }
-          var list = el("div", { class: "dash-mini-list" });
-          posts.forEach(function (p) {
-            var boardInfo = (window.FORUM_BOARDS && window.FORUM_BOARDS[p.board]) || { name: p.board };
-            list.appendChild(el("div", { class: "dash-mini-row" }, [
-              el("span", { class: "dash-mini-label" }, [p.title]),
-              el("span", { class: "dash-mini-date" }, [boardInfo.name]),
-            ]));
-          });
-          body.appendChild(list);
-        });
-    }
-    load();
-  }
-
   // ---- Today's assignments widget: team-only. Mirrors the "applies to
   // me" + daily-progress-key logic in js/assignments.js -- see that
   // file's header comment for why daily completions need a per-person
@@ -360,7 +316,6 @@
   renderSeasonWidget(summary);
   renderGrantsWidget();
   renderSavedWidget();
-  renderForumWidget();
   renderAssignmentsWidget();
 
   // Signing in from the auth modal doesn't reload the page, so keep listening.

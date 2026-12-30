@@ -226,7 +226,6 @@
   load("fundraising").then(function (s) { $("lp-n-fundraising").textContent = s.length + " ideas"; }).catch(function () {});
   load("resources").then(function (s) { $("lp-n-resources").textContent = s.length + " links"; }).catch(function () {});
   if (window.SEASON_MILESTONES) $("lp-n-season").textContent = window.SEASON_MILESTONES.length + " milestones";
-  if (window.FRC_DISTRICTS) $("lp-n-forum").textContent = window.FRC_DISTRICTS.filter(function (d) { return d.value !== "none" && d.value !== "other"; }).length + " districts";
 
   // ---- Build log sample: a working clock, one second to the minute ----
 

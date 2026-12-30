@@ -72,7 +72,7 @@
       showError(errEl, "Leave your team first (see the Team tab), then come back to delete your account data.");
       return;
     }
-    if (!confirm("Delete your FRC Hub profile, forum posts, and season progress? This can't be undone.")) return;
+    if (!confirm("Delete your FRC Hub profile, any old forum posts, and season progress? This can't be undone.")) return;
     try { await removeAvatarFiles(null); } catch (e) { /* best-effort; the profile row still goes */ }
     var res = await sb.rpc("delete_my_data");
     if (res.error) { showError(errEl, res.error.message); return; }
@@ -342,7 +342,6 @@
       id: currentUser.id,
       display_name: document.getElementById("customize-display-name").value.trim() || null,
       avatar_color: selectedAvatarColor || null,
-      signature: document.getElementById("customize-signature").value.trim() || null,
       reminder_emails_opt_out: !document.getElementById("customize-reminders-checkbox").checked,
       updated_at: new Date().toISOString(),
     };
@@ -404,7 +403,6 @@
     var { data: profile } = await sb.from("profiles").select("*").eq("id", currentUser.id).maybeSingle();
     if (profile) {
       document.getElementById("customize-display-name").value = profile.display_name || "";
-      document.getElementById("customize-signature").value = profile.signature || "";
       document.getElementById("customize-reminders-checkbox").checked = !profile.reminder_emails_opt_out;
       selectedAvatarColor = profile.avatar_color || "";
       renderSwatches();
@@ -564,7 +562,7 @@
     try { joinParam = new URLSearchParams(window.location.search).get("join") || ""; } catch (e) { /* ignore */ }
     if (joinParam) document.getElementById("join-team-code").value = joinParam.toUpperCase();
 
-    // Best-effort: keep this user's own `profiles` row (forum identity) in
+    // Best-effort: keep this user's own `profiles` row (name, team, avatar) in
     // sync with their team, without ever touching another member's row
     // (RLS only allows updating your own anyway). Only fills display_name
     // if they haven't already set one, so it never clobbers a personal

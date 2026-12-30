@@ -2,7 +2,7 @@
 
 A community-maintained toolkit for FIRST Robotics Competition teams: a grant
 finder, scholarship and fundraising directories, a season tracker, a budget
-and sponsor tracker, team assignments, and a district forum.
+and sponsor tracker, and team assignments.
 
 Not affiliated with FIRST®.
 
@@ -38,8 +38,8 @@ named in `js/supabase-config.js`.
    URL Configuration.
 3. Deploy the edge functions and set their secrets — see
    [`supabase/functions/README.md`](supabase/functions/README.md).
-4. To moderate the forum and review grant criteria suggestions, add your
-   sign-in email as a row in the `site_admins` table.
+4. To review grant criteria suggestions, add your sign-in email as a row in
+   the `site_admins` table.
 
 ## Updating listings
 

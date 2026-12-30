@@ -13,17 +13,17 @@ FIRST Robotics Competition (FRC) teams, with mentors and students weighted equal
 Both use it on laptops at the shop or school, and on phones between meetings. Use is heaviest from the off-season through build season (fall to spring).
 
 ## Product Purpose
-A free, community-maintained toolkit for FRC teams that replaces the spreadsheets each team rebuilds every season: a grant finder, scholarship and fundraising directories, a season pace tracker, a budget and sponsor tracker, team assignments with a build log, and a district forum. It succeeds when a team finds money before the deadline passes and goes into Kickoff with a plan everyone can see.
+A free, community-maintained toolkit for FRC teams that replaces the spreadsheets each team rebuilds every season: a grant finder, scholarship and fundraising directories, a season pace tracker, a budget and sponsor tracker, and team assignments with a build log. It succeeds when a team finds money before the deadline passes and goes into Kickoff with a plan everyone can see.
 
 ## Positioning
 Built for FRC specifically: grants are filtered by FRC-relevant criteria (rookie status, 501(c)(3), school programs, location), checked by hand and dated with `lastVerified`, and tied to an FRC season calendar (Kickoff, build weeks, competition) and team workspace. It is free, has no paid tier, and is not affiliated with FIRST®.
 
 ## Operating Context
-Teams use it alongside their school or nonprofit paperwork, grantor websites (applications are always confirmed there), FIRST's season schedule, shop meetings, and team group chats. Signed-out visitors can browse grants, scholarships, fundraising and resources. Signing in (Google or email, through Supabase) adds saving, sync, teams, assignments, the forum and the build log.
+Teams use it alongside their school or nonprofit paperwork, grantor websites (applications are always confirmed there), FIRST's season schedule, shop meetings, and team group chats. Signed-out visitors can browse grants, scholarships, fundraising and resources. Signing in (Google or email, through Supabase) adds saving, sync, teams, assignments and the build log.
 
 ## Capabilities and Constraints
 - Static site: plain HTML, CSS and JavaScript with no build step, one HTML file per page, and all styles in `css/styles.css`. The backend is Supabase (auth, Postgres with row-level security, storage, and edge functions).
-- Pages: landing/dashboard (`index`), grants, saved grants, scholarships, fundraising, resources, season tracker, budget, assignments, team, forum, account, privacy, terms, roadmap, 404.
+- Pages: landing/dashboard (`index`), grants, saved grants, scholarships, fundraising, resources, season tracker, budget, assignments, team, account, privacy, terms, 404.
 - Listings are in `data/*.json`. Grants carry open and close dates, amounts, eligibility criteria and a last-verified date. Denied grants reset yearly.
 - All data, JS behavior, element IDs and hooks that scripts depend on must keep working. The look, layout, copy and navigation may all change.
 - Light and dark themes exist today (`localStorage` key `frcgrants_theme`).

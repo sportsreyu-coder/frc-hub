@@ -10,7 +10,7 @@
 //   1. Run supabase/schema.sql in the SQL editor -- creates season_data
 //      (per-user Season Tracker sync), teams/team_members/team_data/
 //      season_history (mentor/student team accounts, see js/team.js), and
-//      profiles/forum_posts/forum_replies (the Forum).
+//      profiles, plus forum_posts/forum_replies from the closed forum.
 //   2. Authentication -> Providers -> Email is on by default (covers both
 //      magic-link and password sign-up/in); also enable Google there,
 //      using a Client ID / Secret from a Google Cloud OAuth consent

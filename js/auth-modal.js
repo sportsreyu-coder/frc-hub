@@ -145,7 +145,7 @@
       '<h2 class="am-title">Make it yours</h2><p class="am-sub">The essentials before you dive in.</p>' +
       '<div class="error-msg" id="am-profile-error"></div>' +
       '<form id="am-profile-form">' +
-      '<div class="field"><label for="am-display-name">Display name</label><input type="text" id="am-display-name" maxlength="40" placeholder="Shown on your profile and forum posts" required></div>' +
+      '<div class="field"><label for="am-display-name">Display name</label><input type="text" id="am-display-name" maxlength="40" placeholder="Shown to your teammates" required></div>' +
       '<div class="field"><label>Avatar color</label><div class="color-swatch-row" id="am-swatches"></div></div>' +
       '<div class="field"><label>Where is your season at?</label><div class="am-chip-row" id="am-season"><button type="button" class="view-tab" data-season="starting" aria-pressed="false">Just starting</button><button type="button" class="view-tab active" data-season="underway" aria-pressed="true">Already underway</button></div></div>' +
       '<div class="settings-toggle-row am-toggle"><div><div class="settings-toggle-label">Deadline reminder emails</div><div class="settings-toggle-desc">Sent 14, 7, and 1 day before a task or grant you\'re on is due.</div></div>' +

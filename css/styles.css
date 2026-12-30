@@ -208,8 +208,6 @@ input[type="checkbox"] { width: 18px; height: 18px; margin: 0; flex: none; curso
 .custom-task-form input[type="number"] { width: 150px; }
 .custom-task-form #sponsor-ask { width: 210px; }
 #team-notes-audience, #team-compose-assign-to, #team-request-picker { display: flex; }
-.new-thread-form { display: flex; flex-direction: column; gap: 10px; max-width: 640px; margin: 4px 0 32px; }
-.new-thread-form .submit-btn-sm { align-self: flex-start; }
 .invite-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; align-items: center; }
 .invite-form > :is(#team-invite-captains, label) { grid-column: 1 / -1; }
 .invite-form label { display: flex; align-items: center; gap: 8px; }
@@ -623,22 +621,12 @@ body.am-open { overflow: hidden; }
 .bl-chip { min-height: 30px; padding: 0 11px; font-size: 13.5px; }
 
 /* ==========================================================================
-   Forum
+   List rows
    ========================================================================== */
 
-.forum-back { display: inline-block; margin-bottom: 18px; font-size: 15px; font-weight: 550; }
 .thread-row-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.thread-meta, .thread-reply-count, .post-meta, .board-activity { color: var(--text-dim); font-size: 14px; }
-.thread-reply-count { flex: none; white-space: nowrap; }
-.board-activity { margin: 6px 0 0; }
-.post-meta { margin-bottom: 8px; }
-.post-title { margin: 0 0 12px; font-family: var(--font-display); font-size: 30px; font-weight: var(--w-display); line-height: 1.15; letter-spacing: var(--ls-display); }
-.post-body { max-width: 72ch; margin: 0; white-space: pre-wrap; }
+.thread-meta { color: var(--text-dim); font-size: 14px; }
 .post-actions { display: flex; gap: 18px; margin-top: 16px; }
-.post-signature { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 14px; }
-.post-card { margin-bottom: 22px; }
-.reply-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
-.author-color-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; vertical-align: middle; }
 
 .criteria-queue-wrap { margin: 0 0 24px; }
 .criteria-row { margin-top: 10px; padding: 14px 16px; border-radius: var(--radius-sm); background: var(--bg-soft); }
@@ -756,7 +744,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: 
 
 /* Panels: each block of work stands on its own, with the field between them. */
 .deck, #budget-app, #assignments-app, #budget-signed-out, #assignments-signed-out, .preview-sample, #team-app, #dashboard-view .deck { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
-.bay, .deck > section, .deck > .forum-section, #budget-app > section, #assignments-app > section, .preview-sample > section, .page-saved-grants .deck, .page-season .deck, .page-scholarships .deck > section, .page-fundraising .deck, .page-resources .deck, .page-forum #forum-boards .deck, .forum-rules, #your-district-section:not(:empty), .preview-banner, .preview-sample > .pace-card, .deck-narrow, .deck-read, .page-account .deck, #team-app {
+.bay, .deck > section, .deck > .forum-section, #budget-app > section, #assignments-app > section, .preview-sample > section, .page-saved-grants .deck, .page-season .deck, .page-scholarships .deck > section, .page-fundraising .deck, .page-resources .deck, .preview-banner, .preview-sample > .pace-card, .deck-read, .page-account .deck, #team-app {
   padding: 30px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: rgba(11, 17, 14, 0.955);
 }
 .deck > :first-child { margin-top: 0; }
@@ -917,7 +905,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: 
 .dash-season { grid-column: span 4; }
 .dash-assignments { grid-column: span 2; }
 .dash-assignments[hidden] + .dash-grants { grid-column: span 2; }
-.dash-assignments:not([hidden]) + .dash-grants { grid-column: span 6; }
+.dash-assignments[hidden] ~ .dash-saved { grid-column: span 6; }
 .dash-title { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-sans) !important; font-size: 16px !important; font-weight: 600 !important; letter-spacing: 0 !important; }
 .dash-title svg { width: 16px; height: 16px; color: var(--text-dim); transition: transform 180ms var(--ease-out), color 150ms ease; }
 .dash-card:hover .dash-title svg { color: var(--accent); transform: translateX(3px); }
@@ -1034,26 +1022,13 @@ section > .results-count, #resources-count { display: inline-block; margin-top: 
 .locate-row { padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius); }
 .locate-row label { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .locate-row + .chip-row { margin-top: 18px; }
-.page-forum .simple-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
-.page-forum .simple-card { display: block; }
-.page-forum .simple-card p { margin-top: 6px; }
-.page-forum #your-district-section .simple-grid { grid-template-columns: minmax(0, 1fr); }
 
 .forum-section { margin: 0; }
 .color-swatch { box-shadow: 0 0 0 1px var(--border-strong); }
-#your-district-section .simple-grid { border-bottom: 0; }
-#forum-boards > * { margin: 0 0 10px; }
-.forum-rules.finder-hint { padding: 16px 30px; color: var(--text-dim); }
-#your-district-section:not(:empty) { padding-bottom: 14px; }
 .thread-list { margin-top: 14px; border-bottom: 1px solid var(--border); }
 .thread-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 0; border-top: 1px solid var(--border); color: var(--text); }
 .thread-title { font-size: 16.5px; font-weight: 520; }
 a.thread-row:hover .thread-title { color: var(--accent); }
-.post-card, .reply-card { padding: 22px 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-soft); }
-.deck-narrow { max-width: 900px; }
-.deck-alone { margin-top: 110px; }
-#forum-thread-list .forum-back { display: block; padding: 28px 20px 0; color: var(--text); }
-#forum-thread-list .page-head { min-height: 200px; }
 .sample-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, auto) minmax(110px, auto); gap: 18px; padding: 13px 0; border-top: 1px solid var(--border); }
 .sample-row strong { font-weight: 520; text-align: right; }
 .eyebrow + .sample-row { margin-top: 14px; }
@@ -1177,7 +1152,6 @@ a.thread-row:hover .thread-title { color: var(--accent); }
   .route-copy h2 { font-size: 28px; }
   .route-name { font-size: 24px; }
   .route-detail { min-height: 6em; }
-  .deck-alone { margin-top: 24px; }
 }
 @media (max-width: 760px) {
   :root { --gutter: 20px; }
@@ -1187,7 +1161,7 @@ a.thread-row:hover .thread-title { color: var(--accent); }
   .page-head::before { content: ""; position: absolute; inset: 0 -8px -90px; z-index: -1; background: linear-gradient(rgba(7, 11, 9, 0), rgba(7, 11, 9, 0.74) 38%, rgba(7, 11, 9, 0.74) 76%, rgba(7, 11, 9, 0)); }
   .route-map { margin-inline: -8px; }
   .page-head p { font-size: 16px; }
-  .bay, .deck > section, .deck > .forum-section, .forum-rules.finder-hint, #your-district-section:not(:empty), .preview-banner, .preview-sample > .pace-card, #budget-app > section, #assignments-app > section, .preview-sample > section, .page-saved-grants .deck, .page-season .deck, .page-scholarships .deck > section, .page-fundraising .deck, .page-resources .deck, .page-forum #forum-boards .deck, .deck-narrow, .page-account .deck, #team-app { padding: 22px 16px; }
+  .bay, .deck > section, .deck > .forum-section, .preview-banner, .preview-sample > .pace-card, #budget-app > section, #assignments-app > section, .preview-sample > section, .page-saved-grants .deck, .page-season .deck, .page-scholarships .deck > section, .page-fundraising .deck, .page-resources .deck, .page-account .deck, #team-app { padding: 22px 16px; }
   .deck-read { padding: 8px 18px; }
   .legal-section, .answers > div { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .legal-section > *, .legal-section > h2 { grid-column: 1; grid-row: auto; }
@@ -1229,7 +1203,7 @@ a.thread-row:hover .thread-title { color: var(--accent); }
   .sign-band { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; padding-right: 90px; }
   .sign-detail { margin: 0; }
   .grant-card > .gc-bottom { flex-direction: row-reverse; justify-content: space-between; width: 100%; }
-  .simple-card, .simple-card.has-save-btn, .page-forum .simple-grid { grid-template-columns: minmax(0, 1fr); }
+  .simple-card, .simple-card.has-save-btn { grid-template-columns: minmax(0, 1fr); }
   .simple-card > *, .simple-card > :is(.badge, .title-link, .sc-who) { grid-column: 1; grid-row: auto; text-align: left; }
   .simple-card.has-save-btn { padding-right: 48px; }
   .page-scholarships .deck > .featured-card { grid-template-columns: minmax(0, 1fr); }
