@@ -168,7 +168,7 @@
     function codeBox(label, code, which) {
       var box = document.createElement("div");
       box.className = "team-code-box";
-      var joinUrl = window.location.origin + "/account.html?join=" + code;
+      var joinUrl = inviteUrl(code);
       box.innerHTML =
         '<div class="eyebrow">' + label + '</div>' +
         '<div class="team-code-value">' + code + '</div>' +
@@ -216,7 +216,9 @@
   var inviteFormWired = false;
   var inviteCaptainChecks = null;
 
-  function inviteUrl(code) { return window.location.origin + "/account.html?join=" + code; }
+  // Relative to this page, because GitHub Pages serves the site from
+  // /frc-hub/ rather than the top of the address.
+  function inviteUrl(code) { return new URL("account.html?join=" + encodeURIComponent(code), window.location.href).href; }
 
   function renderInvites() {
     var section = document.getElementById("team-invites-section");
