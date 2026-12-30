@@ -757,7 +757,7 @@
   // person, color-keyed off their token so the same person reads the
   // same color everywhere. Whole-subteam assignments stay text-only
   // (there's no one person to show an avatar for), via assignSummary.
-  var AVATAR_COLORS = ["#0b776e", "#b4500a", "#2563eb", "#0a7490", "#c81e68", "#15803d", "#8a3f0c"];
+  var AVATAR_COLORS = ["oklch(0.513 0.0878 185.5)", "oklch(0.551 0.1476 47.3)", "oklch(0.546 0.215 262.9)", "oklch(0.519 0.0943 222.9)", "oklch(0.549 0.206 2)", "oklch(0.527 0.137 150.1)", "oklch(0.459 0.1175 48.4)"];
   function initialsFor(name) {
     var parts = (name || "").trim().split(/\s+/).filter(Boolean);
     if (!parts.length) return "?";

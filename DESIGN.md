@@ -20,7 +20,9 @@ the left, separate dark panels with the field showing between them, ruled rows.
 
 ## Rules
 
-- **Colour:** tokens are at the top of `css/styles.css`. Near-black green
+- **Colour:** tokens are at the top of `css/styles.css`, written in OKLCH
+  (`oklch(lightness chroma hue / alpha)`); don't add hex or RGB. The browser
+  bar colour, the favicon and Google's logo stay in hex. Near-black green
   ground, one lamp green (`--accent`) for actions and progress. Red, amber and
   blue appear only as status or subteam colours, always beside a word.
 - **Type:** Source Serif 4 (`--font-display`) at a light-medium weight for

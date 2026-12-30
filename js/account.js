@@ -93,12 +93,12 @@
 
   function renderSwatches() {
     swatchRow.innerHTML = "";
-    var options = [{ value: "", hex: null }].concat(window.FRC_AVATAR_COLORS || []);
+    var options = [{ value: "", color: null }].concat(window.FRC_AVATAR_COLORS || []);
     options.forEach(function (opt) {
       var sw = document.createElement("button");
       sw.type = "button";
-      sw.className = "color-swatch" + (opt.hex ? "" : " is-empty") + (opt.value === selectedAvatarColor ? " selected" : "");
-      if (opt.hex) sw.style.background = opt.hex;
+      sw.className = "color-swatch" + (opt.color ? "" : " is-empty") + (opt.value === selectedAvatarColor ? " selected" : "");
+      if (opt.color) sw.style.background = opt.color;
       sw.setAttribute("aria-label", opt.value || "Default");
       sw.addEventListener("click", function () {
         selectedAvatarColor = opt.value;
@@ -381,7 +381,7 @@
     var meta = currentUser.user_metadata || {};
     var name = displayName || meta.display_name || meta.full_name || meta.name || (currentUser.email || "").split("@")[0] || "Your account";
     nameEl.textContent = name;
-    var hex = selectedAvatarColor && window.FRC_AVATAR_COLOR_HEX && window.FRC_AVATAR_COLOR_HEX[selectedAvatarColor];
+    var color = selectedAvatarColor && window.FRC_AVATAR_COLOR_CSS && window.FRC_AVATAR_COLOR_CSS[selectedAvatarColor];
     var photoUrl = customAvatarUrl || meta.avatar_url || meta.picture || "";
     [avatarEl, document.getElementById("avatar-upload-preview")].forEach(function (node) {
       node.textContent = "";
@@ -394,7 +394,7 @@
       } else {
         node.textContent = name.charAt(0).toUpperCase();
       }
-      node.style.background = hex || "";
+      node.style.background = color || "";
     });
     avatarRemoveBtn.hidden = !customAvatarUrl;
   }

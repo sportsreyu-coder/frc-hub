@@ -50,14 +50,14 @@
       var name = shownName || googleName;
       // An uploaded photo (account.js) wins over the Google one.
       var avatarUrl = profile.avatar_url || meta.custom_avatar_url || googleAvatarUrl;
-      var hex = colorKey && window.FRC_AVATAR_COLOR_HEX && window.FRC_AVATAR_COLOR_HEX[colorKey];
+      var color = colorKey && window.FRC_AVATAR_COLOR_CSS && window.FRC_AVATAR_COLOR_CSS[colorKey];
 
       var btn = el("button", { type: "button", class: "account-avatar-btn", "aria-label": "Account menu" },
         avatarUrl ? [el("img", { src: avatarUrl, alt: "", referrerpolicy: "no-referrer" })] : [initialFor(name)]
       );
-      if (hex) {
-        if (!avatarUrl) btn.style.background = hex;
-        btn.style.boxShadow = "0 0 0 2px " + hex;
+      if (color) {
+        if (!avatarUrl) btn.style.background = color;
+        btn.style.boxShadow = "0 0 0 2px " + color;
       }
 
       var dropdownChildren = [];

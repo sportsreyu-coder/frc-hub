@@ -79,8 +79,8 @@
     }
     var root = svg("svg", { viewBox: "0 0 1000 650", role: "group", "aria-label": "Season milestones along a path" });
     var defs = svg("defs", {}, root), lamp = svg("radialGradient", { id: "lp-lamp", cx: "0", cy: "0", r: "210", gradientUnits: "userSpaceOnUse" }, defs);
-    svg("stop", { offset: "0", "stop-color": "#41dd87", "stop-opacity": ".55" }, lamp);
-    svg("stop", { offset: "1", "stop-color": "#41dd87", "stop-opacity": "0" }, lamp);
+    svg("stop", { offset: "0", "stop-color": "oklch(0.797 0.1776 154.4)", "stop-opacity": ".55" }, lamp);
+    svg("stop", { offset: "1", "stop-color": "oklch(0.797 0.1776 154.4)", "stop-opacity": "0" }, lamp);
     // The same field as the background: border, midline, hub zone, two loading zones.
     svg("path", { class: "tape", d: "M20 20H980V630H20ZM320 20V630M20 20H170V160H20M980 630H820V500M980 500H820M820 500V630" }, root);
     svg("path", { class: "tape", d: "M720 196 757 260 720 324H646L609 260 646 196Z", transform: "translate(20 60)" }, root);
@@ -88,10 +88,10 @@
     var done = svg("path", { class: "done", d: PATH }, root);
     var bot = svg("g", {}, root);
     svg("path", { d: "M22 0 210 -74A224 224 0 0 1 210 74Z", fill: "url(#lp-lamp)" }, bot);
-    svg("rect", { x: -25, y: -25, width: 50, height: 50, rx: 7, fill: "#123d28", stroke: "#2b7a50", "stroke-width": 1.5 }, bot);
-    svg("rect", { x: -18, y: -18, width: 36, height: 36, rx: 2, fill: "#1b2420" }, bot);
-    [[-12, -12], [12, -12], [-12, 12], [12, 12]].forEach(function (c) { svg("circle", { cx: c[0], cy: c[1], r: 4.5, fill: "#0b100d", stroke: "#54665c" }, bot); });
-    svg("rect", { x: 20, y: -4, width: 6, height: 8, rx: 2, fill: "#d9ffe9" }, bot);
+    svg("rect", { x: -25, y: -25, width: 50, height: 50, rx: 7, fill: "oklch(0.324 0.061 159)", stroke: "oklch(0.52 0.102 156.6)", "stroke-width": 1.5 }, bot);
+    svg("rect", { x: -18, y: -18, width: 36, height: 36, rx: 2, fill: "oklch(0.25 0.015 166)" }, bot);
+    [[-12, -12], [12, -12], [-12, 12], [12, 12]].forEach(function (c) { svg("circle", { cx: c[0], cy: c[1], r: 4.5, fill: "oklch(0.166 0.01 159)", stroke: "oklch(0.492 0.027 161)" }, bot); });
+    svg("rect", { x: 20, y: -4, width: 6, height: 8, rx: 2, fill: "oklch(0.967 0.049 160)" }, bot);
     $("lp-route-map").appendChild(root);
 
     var length = plan.getTotalLength(), last = stops.length - 1;

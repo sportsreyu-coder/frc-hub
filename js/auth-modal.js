@@ -175,11 +175,11 @@
   function renderSwatches() {
     var row = $("#am-swatches");
     row.innerHTML = "";
-    [{ value: "", hex: null }].concat(window.FRC_AVATAR_COLORS || []).forEach(function (opt) {
+    [{ value: "", color: null }].concat(window.FRC_AVATAR_COLORS || []).forEach(function (opt) {
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "color-swatch" + (opt.hex ? "" : " is-empty") + (opt.value === avatarColor ? " selected" : "");
-      if (opt.hex) b.style.background = opt.hex;
+      b.className = "color-swatch" + (opt.color ? "" : " is-empty") + (opt.value === avatarColor ? " selected" : "");
+      if (opt.color) b.style.background = opt.color;
       b.setAttribute("aria-label", opt.value || "Default");
       b.addEventListener("click", function () { avatarColor = opt.value; renderSwatches(); });
       row.appendChild(b);

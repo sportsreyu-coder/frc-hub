@@ -58,7 +58,7 @@
   }
 
   var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
-  var CONFETTI_COLORS = ["#2e63c8", "#0d7558", "#8a600c", "#a3391f", "#16815b"];
+  var CONFETTI_COLORS = ["oklch(0.521 0.168 261.7)", "oklch(0.501 0.0986 167.5)", "oklch(0.52 0.1047 77.6)", "oklch(0.493 0.146 34.8)", "oklch(0.537 0.1096 163)"];
   var MILESTONE_STEPS = [
     { frac: 0.25, label: "Quarter funded" },
     { frac: 0.5, label: "Halfway there" },
