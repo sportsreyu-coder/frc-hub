@@ -7,6 +7,8 @@
 <meta name="description" content="That page could not be found on FRC Hub.">
 <meta name="robots" content="noindex">
 <base href="/">
+<!-- GitHub Pages serves the site from /frc-hub/, not from the top of the address. -->
+<script>if (/\.github\.io$/.test(location.hostname)) document.querySelector("base").href = "/" + location.pathname.split("/")[1] + "/";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,350..600&display=swap" rel="stylesheet">
