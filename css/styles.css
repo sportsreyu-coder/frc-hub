@@ -869,7 +869,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: 
 .hours-row { display: grid; grid-template-columns: 74px minmax(0, 1fr) 62px; gap: 4px 16px; align-items: center; padding: 14px 28px; font-size: 15px; }
 .hours-row + .hours-row { border-top: 1px solid oklch(0.201 0.027 161 / 0.1); }
 .hours-row > :nth-child(3) { color: oklch(0.434 0.03 159); text-align: right; }
-.hours-row i { grid-column: 2 / -1; height: 6px; border-radius: 9px; background: oklch(0.903 0.023 160.2); overflow: hidden; }
+.hours-row i { font-style: normal; grid-column: 2 / -1; height: 6px; border-radius: 9px; background: oklch(0.903 0.023 160.2); overflow: hidden; }
 .hours-row i::before { content: ""; display: block; height: 100%; border-radius: 9px; background: oklch(0.53 0.1226 155.6); transform: translateX(calc(-100% + var(--w, 0) * 100%)); transition: transform 200ms linear; }
 .hours-row.is-paused i::before { background: oklch(0.645 0.032 163); }
 
